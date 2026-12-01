@@ -230,13 +230,13 @@ export function SignatureLocalPageTemplate({ content, framed = false }: { conten
                 <p className="kd-eyebrow">Tarifs</p>
                 <h2 className="kd-h2">{content.pricingTitle}</h2>
                 <p className="kd-body">{content.pricingBody}</p>
-                <Link className="kd-card-link" href="/tarifs">Consulter la grille tarifaire <span aria-hidden="true">→</span></Link>
+                <Link className="kd-card-link" href="/tarifs">Tarif communiqué par téléphone <span aria-hidden="true">→</span></Link>
               </div>
               <div className="kd-signature-pricing-list">
                 {vehicleCatalog.map((vehicle) => (
                   <div key={vehicle.slug}>
                     <span>{vehicle.label}</span>
-                    <strong>À partir de {vehicle.fromPriceEuros} €</strong>
+                    <strong>Tarif communiqué par téléphone</strong>
                   </div>
                 ))}
               </div>

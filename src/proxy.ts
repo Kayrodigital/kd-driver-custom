@@ -36,6 +36,12 @@ function timingSafeStringEqual(a: string, b: string): boolean {
 }
 
 export async function proxy(request: NextRequest) {
+  // Suspendre les anciens écrans de démonstration et le calcul public
+  // pendant le test de tarification par téléphone.
+  if (!request.nextUrl.pathname.startsWith("/admin")) {
+    return new NextResponse(null, { status: 404 });
+  }
+
   const username = process.env.ADMIN_USERNAME;
   const password = process.env.ADMIN_PASSWORD;
   if (!username || !password) return unauthorized();
@@ -60,4 +66,12 @@ export async function proxy(request: NextRequest) {
   return unauthorized();
 }
 
-export const config = { matcher: ["/admin/:path*"] };
+export const config = {
+  matcher: [
+    "/admin/:path*",
+    "/api/pricing",
+    "/booking-ux-preview/:path*",
+    "/booking-ux-preview-v2/:path*",
+    "/design-preview-v2/:path*",
+  ],
+};

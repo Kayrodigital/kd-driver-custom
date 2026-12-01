@@ -129,11 +129,11 @@ export function AirportHubPage({ framed = true }: { framed?: boolean } = {}) {
             {vehicleCatalog.map((vehicle) => (
               <div key={vehicle.slug} className="kd-card kd-card--flat">
                 <h3 className="kd-h4">{vehicle.label}</h3>
-                <p className="kd-body" style={{ marginTop: 4, fontWeight: 700, color: "var(--kd-gold-ink)" }}>À partir de {vehicle.fromPriceEuros} €</p>
+                <p className="kd-body" style={{ marginTop: 4, fontWeight: 700, color: "var(--kd-gold-ink)" }}>Tarif communiqué par téléphone</p>
               </div>
             ))}
           </div>
-          <Link className="kd-card-link" href="/tarifs">Consulter la grille tarifaire <span aria-hidden="true">→</span></Link>
+          <Link className="kd-card-link" href="/tarifs">Tarif communiqué par téléphone <span aria-hidden="true">→</span></Link>
         </div>
       </section>
 

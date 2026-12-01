@@ -11,7 +11,6 @@ const navItems = [
   { href: "/en/corporate-chauffeur", label: "Business" },
   { href: "/en/long-distance-transfers", label: "Long distance" },
   { href: "/en/vehicles", label: "Vehicles" },
-  { href: "/en/rates", label: "Rates" },
 ];
 
 export function EnglishSiteNav() {
@@ -23,7 +22,7 @@ export function EnglishSiteNav() {
       </ul>
       <div className="kd-nav-actions">
         <Link className="kd-language-switch" href="/" hrefLang="fr" aria-label="View the site in French">🇫🇷 FR</Link>
-        <a className="kd-nav-phone" href="tel:+33688863419">+33 6 88 86 34 19</a>
+        <a className="kd-btn kd-btn--sm kd-btn--ghost-dark" href="tel:+33688863419">Call</a>
         <Link className="kd-btn kd-btn--sm kd-btn--gold" href="/en/book">Book</Link>
       </div>
       <MobileNavTrigger locale="en" />
@@ -54,7 +53,6 @@ export function EnglishFooter() {
             <h4>Plan your journey</h4>
             <ul>
               <li><Link href="/en/vehicles">Vehicles</Link></li>
-              <li><Link href="/en/rates">Rates</Link></li>
               <li><Link href="/en/contact">Contact</Link></li>
               <li><Link href="/">French site</Link></li>
             </ul>

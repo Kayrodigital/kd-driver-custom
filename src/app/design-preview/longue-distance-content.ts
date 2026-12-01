@@ -14,7 +14,7 @@ import type { LocalPageContent } from "./local-page-template";
 const longDistancePillarLinks: LocalPageContent["pillarLinks"] = [
   { href: "/longues-distances", label: "Toutes les longues distances" },
   { href: "/vehicules", label: "Nos véhicules" },
-  { href: "/tarifs", label: "Grille tarifaire" },
+  { href: "/tarifs", label: "Tarif communiqué par téléphone" },
   { href: "/reserver", label: "Réserver un trajet" },
   { href: "/contact", label: "Contacter KDRIVE" },
 ];

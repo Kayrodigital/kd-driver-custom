@@ -44,7 +44,7 @@ export const englishServicePages: EnglishServicePageContent[] = [
     reassuranceBody: "Every airport transfer is reviewed by the KDRIVE team. You receive clear pickup details, a confirmed vehicle category and direct contact before travelling.",
     relatedLinks: [
       { href: "/en/vehicles", label: "Explore our vehicles" },
-      { href: "/en/rates", label: "View rate information" },
+      { href: "/en/rates", label: "Price given by phone" },
       { href: "/en/long-distance-transfers", label: "Long-distance transfers" },
     ],
   },

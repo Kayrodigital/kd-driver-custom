@@ -68,12 +68,11 @@ export function SiteNav() {
       <ul className="kd-nav-links">
         <li><NavDropdown label="Services" items={serviceNavItems} /></li>
         <li><Link href="/vehicules">Véhicules</Link></li>
-        <li><Link href="/tarifs">Tarifs</Link></li>
         <li><NavDropdown label="Infos" items={infoNavItems} /></li>
       </ul>
       <div className="kd-nav-actions">
         <Link className="kd-language-switch" href="/en" hrefLang="en" aria-label="View the website in English">🇬🇧 EN</Link>
-        <a className="kd-nav-phone" href="tel:+33688863419">06 88 86 34 19</a>
+        <a className="kd-btn kd-btn--sm kd-btn--ghost-dark" href="tel:+33688863419">Appeler</a>
         <Link className="kd-btn kd-btn--sm kd-btn--gold" href="/reserver">Réserver</Link>
       </div>
       <MobileNavTrigger />
@@ -149,7 +148,7 @@ export function VehiclesSection() {
                 <h3 className="kd-h4">{vehicle.label}</h3>
                 <small>{vehicle.examples.join(" · ")}</small>
               </div>
-              <p className="kd-body" style={{ fontWeight: 700, margin: 0 }}>À partir de {vehicle.fromPriceEuros} €</p>
+              <p className="kd-body" style={{ fontWeight: 700, margin: 0 }}>Tarif communiqué par téléphone</p>
               <p className="kd-body">{vehicle.body}</p>
               <span className="kd-card-link">En savoir plus <span aria-hidden="true">→</span></span>
             </Link>
@@ -157,7 +156,7 @@ export function VehiclesSection() {
         </div>
         <p className="kd-field-hint" style={{ marginTop: "var(--kd-space-3)" }}>{VEHICLE_EXAMPLES_DISCLAIMER}</p>
         <p className="kd-body" style={{ marginTop: "var(--kd-space-4)" }}>
-          Retrouvez le détail des <Link href="/tarifs">tarifs par catégorie</Link>.
+          Tarif communiqué par téléphone.
         </p>
       </div>
     </section>
@@ -415,7 +414,6 @@ export function FooterSection() {
             <h4>Entreprise</h4>
             <ul>
               <li><Link href="/a-propos">À propos</Link></li>
-              <li><Link href="/tarifs">Tarifs</Link></li>
               <li><Link href="/faq">FAQ</Link></li>
               <li><Link href="/contact">Contact</Link></li>
             </ul>

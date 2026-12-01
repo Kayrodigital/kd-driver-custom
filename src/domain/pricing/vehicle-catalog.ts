@@ -8,8 +8,6 @@ export type VehicleCatalogEntry = {
   passengers: number;
   luggage: number;
   image: string;
-  /** Minimum de course affiché comme point de départ indicatif ("à partir de X €") — jamais un tarif calculé pour un trajet donné. */
-  fromPriceEuros: number;
 };
 
 export const vehicleCatalog: VehicleCatalogEntry[] = [
@@ -21,7 +19,6 @@ export const vehicleCatalog: VehicleCatalogEntry[] = [
     passengers: 4,
     luggage: 3,
     image: "/images/vehicle-confort.jpg",
-    fromPriceEuros: 23,
   },
   {
     slug: "premium",
@@ -31,7 +28,6 @@ export const vehicleCatalog: VehicleCatalogEntry[] = [
     passengers: 4,
     luggage: 3,
     image: "/images/vehicle-berline.jpg",
-    fromPriceEuros: 30,
   },
   {
     slug: "van",
@@ -41,7 +37,6 @@ export const vehicleCatalog: VehicleCatalogEntry[] = [
     passengers: 7,
     luggage: 7,
     image: "/images/vehicle-van.jpg",
-    fromPriceEuros: 45,
   },
 ];
 

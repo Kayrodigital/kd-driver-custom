@@ -482,7 +482,8 @@ a:has(> .kd-logo) { text-decoration: none; }
 
 /* ---------- barre d'actions basse (mobile uniquement) ---------- */
 .kd-mobile-action-bar { display: none; }
-@media (max-width: 680px) {
+.kd-phone-price-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 900px) {
   .kd-mobile-action-bar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
     display: flex; gap: 10px;
