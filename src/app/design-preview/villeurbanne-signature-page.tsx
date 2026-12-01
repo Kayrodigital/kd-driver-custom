@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BookingRequestCta } from "@/components/booking/kd/booking-request-cta";
 import { HeroSearchForm } from "@/components/booking/kd/wizard/hero-search-form";
 import { KdAccordion, KdLearnMoreAccordion } from "@/components/kd-accordion";
 import { Breadcrumb } from "./breadcrumb";
@@ -230,13 +231,14 @@ export function SignatureLocalPageTemplate({ content, framed = false }: { conten
                 <p className="kd-eyebrow">Tarifs</p>
                 <h2 className="kd-h2">{content.pricingTitle}</h2>
                 <p className="kd-body">{content.pricingBody}</p>
-                <Link className="kd-card-link" href="/tarifs">Consulter la grille tarifaire <span aria-hidden="true">→</span></Link>
+                <Link className="kd-card-link" href="/tarifs">Votre prix avant de confirmer <span aria-hidden="true">→</span></Link>
               </div>
               <div className="kd-signature-pricing-list">
                 {vehicleCatalog.map((vehicle) => (
                   <div key={vehicle.slug}>
                     <span>{vehicle.label}</span>
-                    <strong>À partir de {vehicle.fromPriceEuros} €</strong>
+                    <p className="kd-body">{vehicle.body}</p>
+                    <BookingRequestCta />
                   </div>
                 ))}
               </div>
@@ -281,7 +283,7 @@ export function SignatureLocalPageTemplate({ content, framed = false }: { conten
             <div className="kd-cta">
               <p className="kd-eyebrow">Réservation</p>
               <h2 className="kd-h2">Réservez votre chauffeur privé KDRIVE</h2>
-              <Link className="kd-btn kd-btn--gold" href="/reserver">Demander une réservation <span aria-hidden="true">→</span></Link>
+              <BookingRequestCta tone="dark" />
             </div>
             <ReassuranceList />
           </div>

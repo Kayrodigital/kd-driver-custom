@@ -139,7 +139,7 @@ export class BrevoClientNotifier implements ClientNotifier {
       pickupAt: payload.pickupAt,
       confirmedPriceCents: payload.confirmedPriceCents,
       justificatifUrl: payload.justificatifUrl,
-    });
+    }, { includePrice: false });
 
     return sendTransactionalEmail({
       ...config,

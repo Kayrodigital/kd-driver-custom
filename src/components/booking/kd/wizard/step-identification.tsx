@@ -45,7 +45,7 @@ export function StepIdentification({ wizard, locale = "fr" }: { wizard: ReturnTy
       </label>
 
       <p className="kd-field-hint">
-        {en ? "After receiving your request, KDRIVE will contact you by telephone to confirm the fare and your booking." : "Après réception de votre demande, KDRIVE vous contacte par téléphone pour vous communiquer votre tarif et confirmer votre réservation."}
+        {en ? "Your booking is confirmed after you agree to the price." : "Votre réservation est confirmée après votre accord sur le prix."}
       </p>
 
       {wizard.submitError && <p ref={errorRef} className="kd-field-error" role="alert" tabIndex={-1}>{wizard.submitError}</p>}
@@ -61,7 +61,7 @@ export function StepIdentification({ wizard, locale = "fr" }: { wizard: ReturnTy
           onClick={() => void wizard.submitReservation()}
         >
           {wizard.submitBusy && <span className="kd-btn-spinner" aria-hidden="true" />}
-          {wizard.submitBusy ? (en ? "Sending…" : "Envoi en cours…") : (en ? "Send my request" : "Envoyer ma demande")}
+          {wizard.submitBusy ? (en ? "Sending…" : "Envoi en cours…") : (en ? "Get my price" : "Recevoir mon prix")}
         </button>
       </div>
     </div>

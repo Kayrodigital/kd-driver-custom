@@ -22,7 +22,7 @@ const venuesPillarLinks: LocalPageContent["pillarLinks"] = [
   { href: "/chauffeur-entreprise", label: "Chauffeur entreprise" },
   { href: "/mise-a-disposition", label: "Mise à disposition" },
   { href: "/vehicules", label: "Nos véhicules" },
-  { href: "/tarifs", label: "Grille tarifaire" },
+  { href: "/tarifs", label: "Votre prix avant de confirmer" },
   { href: "/reserver", label: "Réserver un trajet" },
 ];
 

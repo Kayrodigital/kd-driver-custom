@@ -13,7 +13,8 @@ describe("buildBookingReceivedMessage", () => {
     const message = buildBookingReceivedMessage(base);
     expect(message).not.toMatch(/\d+[,.]?\d*\s?€/);
     expect(message).not.toMatch(/tarif confirmé/i);
-    expect(message).toContain("téléphone");
+    expect(message).toContain("Nous vous appelons pour vous annoncer votre prix.");
+    expect(message).toContain("Votre réservation est confirmée après votre accord sur le prix.");
   });
 
   it("n'annonce jamais de chauffeur confirmé à ce stade", () => {
@@ -51,5 +52,11 @@ describe("buildBookingConfirmedMessage", () => {
 
   it("inclut la référence", () => {
     expect(buildBookingConfirmedMessage(base)).toContain("KD-2026-00042");
+  });
+
+  it("peut renvoyer au justificatif sans afficher le montant dans le courriel", () => {
+    const message = buildBookingConfirmedMessage(base, { includePrice: false });
+    expect(message).not.toContain("€");
+    expect(message).toContain(base.justificatifUrl);
   });
 });

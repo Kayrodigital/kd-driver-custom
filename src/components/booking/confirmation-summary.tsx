@@ -46,7 +46,7 @@ export function ConfirmationSummary({ reference, locale = "fr" }: { reference: s
         <div className="kd-container kd-cta" style={{ maxWidth: 560 }}>
           <span className="kd-service-icon" aria-hidden="true" style={{ width: 56, height: 56, borderRadius: "50%", background: "var(--kd-gold)", color: "var(--kd-black)", fontSize: "1.4rem" }}>✓</span>
           <p className="kd-eyebrow">{en ? "Request received" : "Demande reçue"}</p>
-          <h1 className="kd-h2">{en ? "Your request has been sent." : "Votre demande a bien été envoyée."}</h1>
+          <h1 className="kd-h2">{en ? "Request received. We’ll call you with your price." : "Demande reçue. Nous vous appelons pour vous annoncer votre prix."}</h1>
           <p className="kd-body">{en ? "Reference" : "Référence"} : <strong>{reference}</strong></p>
 
           {summary ? (
@@ -61,7 +61,7 @@ export function ConfirmationSummary({ reference, locale = "fr" }: { reference: s
             <p className="kd-body">{en ? "The detailed summary is only available on the device used to send the request." : "Le récapitulatif détaillé n’est disponible que sur l’appareil ayant effectué la demande."}</p>
           )}
 
-          <p className="kd-body">{en ? "KDRIVE reviews your journey and contacts you by telephone to confirm the fare before final confirmation." : "KDRIVE étudie votre trajet et vous contacte par téléphone pour vous communiquer le tarif avant confirmation."}</p>
+          <p className="kd-body">{en ? "Your booking is confirmed after you agree to the price." : "Votre réservation est confirmée après votre accord sur le prix."}</p>
 
           {KD_DRIVER_PHONE && (
             <a className="kd-btn kd-btn--gold" href={`tel:${KD_DRIVER_PHONE}`}>📞 {en ? "Call KDRIVE" : "Appeler KDRIVE"} — {KD_DRIVER_PHONE}</a>

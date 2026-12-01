@@ -24,6 +24,7 @@ export const blogArticlesEvenementsLyon: BlogArticle[] = [
     eventEndDate: "2026-10-01",
     eventLocation: "Centre de Congrès de Lyon (Cité Internationale)",
     status: "termine",
+    hiddenFromListings: true,
     heroImage: "/images/blog/evenements/centre-congres-lyon-exterieur.webp",
     heroImageAlt: "Centre de Congrès de Lyon pour les déplacements VTC à Patrimonia",
     body: [
@@ -152,7 +153,8 @@ export const blogArticlesEvenementsLyon: BlogArticle[] = [
     eventStartDate: "2026-10-07",
     eventEndDate: "2026-10-09",
     eventLocation: "Centre de Congrès de Lyon (Cité Internationale)",
-    status: "a-venir",
+    status: "termine",
+    hiddenFromListings: true,
     heroImage: "/images/blog/evenements/centre-congres-lyon-auditorium.webp",
     heroImageAlt: "Auditorium du Centre de Congrès de Lyon lors d’un congrès professionnel",
     body: [
@@ -213,7 +215,8 @@ export const blogArticlesEvenementsLyon: BlogArticle[] = [
     eventStartDate: "2026-10-08",
     eventEndDate: "2026-10-08",
     eventLocation: "LDLC Arena (Décines-Charpieu)",
-    status: "a-venir",
+    status: "termine",
+    hiddenFromListings: true,
     heroImage: "/images/blog/evenements/ldlc-arena-lyon-exterieur.webp",
     heroImageAlt: "LDLC Arena à Lyon pour les déplacements en chauffeur privé au Forum Franchise",
     body: [
@@ -273,7 +276,8 @@ export const blogArticlesEvenementsLyon: BlogArticle[] = [
     eventStartDate: "2026-10-14",
     eventEndDate: "2026-10-15",
     eventLocation: "Cité des Congrès de Lyon (Cité Internationale)",
-    status: "a-venir",
+    status: "termine",
+    hiddenFromListings: true,
     heroImage: "/images/blog/evenements/cite-internationale-lyon.webp",
     heroImageAlt: "Cité Internationale de Lyon à proximité du Centre de Congrès",
     body: [
@@ -334,7 +338,8 @@ export const blogArticlesEvenementsLyon: BlogArticle[] = [
     eventStartDate: "2026-10-22",
     eventEndDate: "2026-10-24",
     eventLocation: "Lyon Convention Centre (Cité Internationale)",
-    status: "a-venir",
+    status: "termine",
+    hiddenFromListings: true,
     heroImage: "/images/blog/evenements/centre-congres-lyon-auditorium.webp",
     heroImageAlt: "Conférence professionnelle au Centre de Congrès de Lyon",
     body: [
@@ -397,7 +402,8 @@ export const blogArticlesEvenementsLyon: BlogArticle[] = [
     eventStartDate: "2026-10-28",
     eventEndDate: "2026-10-31",
     eventLocation: "Lyon Convention Centre (Cité Internationale)",
-    status: "a-venir",
+    status: "termine",
+    hiddenFromListings: true,
     heroImage: "/images/blog/evenements/centre-congres-lyon-exterieur.webp",
     heroImageAlt: "Centre de Congrès de Lyon pour les participants au congrès CEPAS",
     body: [
@@ -459,7 +465,8 @@ export const blogArticlesEvenementsLyon: BlogArticle[] = [
     eventStartDate: "2026-10-28",
     eventEndDate: "2026-11-01",
     eventLocation: "Eurexpo Lyon (Chassieu)",
-    status: "a-venir",
+    status: "termine",
+    hiddenFromListings: true,
     heroImage: "/images/blog/evenements/eurexpo-lyon-exterieur.webp",
     heroImageAlt: "Eurexpo Lyon pour les visiteurs d’Equita Lyon en VTC",
     body: [

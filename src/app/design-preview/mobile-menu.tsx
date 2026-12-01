@@ -13,7 +13,6 @@ const frenchMenuLinks = [
   { href: "/mise-a-disposition", label: "Mise à disposition" },
   { href: "/longues-distances", label: "Longues distances" },
   { href: "/vehicules", label: "Véhicules" },
-  { href: "/tarifs", label: "Tarifs" },
 ];
 
 const frenchInfoLinks = [
@@ -31,7 +30,6 @@ const englishMenuLinks = [
   { href: "/en/chauffeur-service", label: "Private driver by the hour" },
   { href: "/en/long-distance-transfers", label: "Long-distance private transfers" },
   { href: "/en/vehicles", label: "Vehicles" },
-  { href: "/en/rates", label: "Rates" },
   { href: "/en/contact", label: "Contact" },
   { href: "/", label: "🇫🇷 Français" },
 ];
