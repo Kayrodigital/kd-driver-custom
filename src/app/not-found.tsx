@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { kdriveFontClasses } from "@/app/fonts/kdrive-fonts";
 import { Logo } from "@/app/design-preview/sections";
 import "./design-preview/design-preview.css";
-
-const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600"], style: ["normal"], variable: "--kd-font-display" });
-const sans = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--kd-font-sans" });
 
 export const metadata: Metadata = {
   title: "Page introuvable | KDRIVE",
@@ -14,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className={`kd-preview ${display.variable} ${sans.variable}`}>
+    <div className={`kd-preview ${kdriveFontClasses}`}>
       <div className="kd-on-dark" style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
         <header style={{ borderBottom: "1px solid var(--kd-line-on-dark)" }}>
           <div className="kd-container kd-nav">

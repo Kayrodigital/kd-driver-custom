@@ -5,6 +5,8 @@
    ============================================================ */
 
 .kdv2 {
+  --v2-font-display: var(--kd-font-display);
+  --v2-font-sans: var(--kd-font-sans);
   --v2-black: #0b0a09;
   --v2-black-soft: #17140f;
   --v2-cream: #f3ecdf;
