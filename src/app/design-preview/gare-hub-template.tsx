@@ -184,6 +184,7 @@ export function GareHubPage({ framed = true }: { framed?: boolean } = {}) {
           <p className="kd-eyebrow">Correspondances</p>
           <h2 className="kd-h2">Vos correspondances depuis les gares de Lyon</h2>
           <ul className="kd-stack" style={{ marginTop: 16, listStyle: "none", padding: 0, display: "flex", flexWrap: "wrap", gap: 16 }}>
+            <li><Link className="kd-card-link" href="/blog/reservation-chauffeur-vtc-gare-lyon">Guide VTC à la gare de Lyon Part-Dieu <span aria-hidden="true">→</span></Link></li>
             <li><Link className="kd-card-link" href="/transfert-aeroport">Transfert aéroport <span aria-hidden="true">→</span></Link></li>
             <li><Link className="kd-card-link" href="/chauffeur-entreprise">Déplacements professionnels <span aria-hidden="true">→</span></Link></li>
             <li><Link className="kd-card-link" href="/longues-distances">Trajet longue distance <span aria-hidden="true">→</span></Link></li>

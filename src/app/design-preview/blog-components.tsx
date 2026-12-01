@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HeroSearchForm } from "@/components/booking/kd/wizard/hero-search-form";
+import { BookingRequestCta } from "@/components/booking/kd/booking-request-cta";
 import type { BlogArticle } from "@/domain/blog/types";
 import { Breadcrumb } from "./breadcrumb";
 import { SceneImage } from "./scene-image";
@@ -125,6 +126,7 @@ export function BlogArticleTemplate({ article, categoryLabel }: { article: BlogA
               </p>
             )}
             <StatusPill article={article} />
+            {article.bookingCtas && <BookingRequestCta tone="dark" />}
           </div>
           <div className="kd-blog-hero-visual">
             <SceneImage src={article.heroImage} alt={article.heroImageAlt} className="kd-blog-hero-image" priority sizes="(max-width: 900px) 100vw, 42vw" />
@@ -213,7 +215,9 @@ export function BlogArticleTemplate({ article, categoryLabel }: { article: BlogA
         <div className="kd-container kd-cta">
           <p className="kd-eyebrow">Réservation</p>
           <h2 className="kd-h2">Réservez votre chauffeur privé KDRIVE</h2>
-          <Link className="kd-btn kd-btn--primary" href="/reserver">Demander une réservation <span aria-hidden="true">→</span></Link>
+          {article.bookingCtas ? <BookingRequestCta /> : (
+            <Link className="kd-btn kd-btn--primary" href="/reserver">Demander une réservation <span aria-hidden="true">→</span></Link>
+          )}
         </div>
       </section>
 

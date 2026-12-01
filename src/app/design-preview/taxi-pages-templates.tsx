@@ -330,6 +330,7 @@ export function TaxiGareLyonPage() {
 
       <FaqSection eyebrow="FAQ" title="Questions fréquentes" items={taxiGareFaq} />
       <RelatedLinksRow title="Poursuivre" links={[
+        { href: "/blog/reservation-chauffeur-vtc-gare-lyon", label: "Préparer votre prise en charge VTC à Part-Dieu" },
         { href: "/taxi-aeroport-lyon", label: "Taxi aéroport Lyon" },
         { href: "/taxi-lyon", label: "Taxi Lyon" },
       ]} />

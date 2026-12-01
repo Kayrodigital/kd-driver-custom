@@ -102,6 +102,7 @@ export function ServicesSection() {
         <p className="kd-body" style={{ marginTop: "var(--kd-space-4)" }}>
           Vous partez plus loin ? Découvrez nos <Link href="/longues-distances">trajets longue distance</Link> ou
           réservez un <Link href="/transfert-gare">transfert gare</Link>.
+          Pour un départ ou une arrivée à Part-Dieu, consultez notre <Link href="/blog/reservation-chauffeur-vtc-gare-lyon">guide de réservation VTC à Lyon Part-Dieu</Link>.
         </p>
       </div>
     </section>

@@ -38,6 +38,8 @@ export type BlogArticle = {
   heroImageAlt: string;
   body: ArticleBlock[];
   faq?: { q: string; a: string }[];
+  /** Affiche un bouton de réservation dans le hero et en fin d’article. */
+  bookingCtas?: boolean;
   /** Liens internes vers les pages commerciales pertinentes (maillage). */
   internalLinks: { href: string; label: string }[];
   /** Masque l'article des listes publiques sans supprimer sa page ni son indexation SEO. */
