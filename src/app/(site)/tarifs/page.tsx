@@ -3,8 +3,8 @@ import { buildMetadata } from "@/lib/seo/page-metadata";
 import { learnMoreBySlug } from "@/content/en-savoir-plus";
 
 export const metadata = buildMetadata({
-  title: "Tarifs | KDRIVE",
-  description: "Essentiel, Premium, Van : demandez votre trajet et recevez votre tarif par téléphone après étude par KDRIVE.",
+  title: "Votre prix avant de confirmer | KDRIVE",
+  description: "Indiquez votre trajet et choisissez votre catégorie. Vous validez le prix avant de confirmer votre réservation KDRIVE.",
   path: "/tarifs",
   languages: { fr: "/tarifs", en: "/en/rates", "x-default": "/tarifs" },
 });

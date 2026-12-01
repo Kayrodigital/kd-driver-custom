@@ -15,14 +15,13 @@ export type BookingReceivedInput = {
 /**
  * booking_received : demande reçue, aucun tarif ni chauffeur annoncé comme
  * confirmé — le nouveau parcours ne calcule plus de prix côté public
- * (sprint "nouveau parcours sans prix") : KDRIVE communique le tarif par
- * téléphone après étude du trajet dans son calculateur interne.
+ * La réservation est confirmée après accord du client sur le prix.
  */
 export function buildBookingReceivedMessage(input: BookingReceivedInput): string {
   return (
     `Bonjour, votre demande KDRIVE ${input.publicReference} a bien été reçue : ` +
     `${input.pickupAddress} → ${input.destinationAddress}, le ${formatPickupAt(input.pickupAt)}. ` +
-    `KDRIVE étudie votre trajet et vous contacte par téléphone pour vous communiquer le tarif avant confirmation.`
+    "Nous vous appelons pour vous annoncer votre prix. Votre réservation est confirmée après votre accord sur le prix."
   );
 }
 
@@ -38,10 +37,10 @@ export type BookingConfirmedInput = {
  * le lien vers le justificatif — jamais les coordonnées complètes du
  * chauffeur en clair ici (elles sont dans le justificatif lui-même).
  */
-export function buildBookingConfirmedMessage(input: BookingConfirmedInput): string {
+export function buildBookingConfirmedMessage(input: BookingConfirmedInput, { includePrice = true } = {}): string {
   return (
     `Bonjour, votre course KDRIVE ${input.publicReference} est confirmée pour le ${formatPickupAt(input.pickupAt)}. ` +
-    `Tarif confirmé : ${formatEuros(input.confirmedPriceCents)}. ` +
+    (includePrice ? `Tarif confirmé : ${formatEuros(input.confirmedPriceCents)}. ` : "") +
     `Votre justificatif de réservation : ${input.justificatifUrl}`
   );
 }

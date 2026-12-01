@@ -13,6 +13,7 @@ export default function BookingPage() {
           <div className="kd-section-head kd-section-head--center">
             <p className="kd-eyebrow">Réservation</p>
             <h1 className="kd-h2">Demander une course</h1>
+            <p className="kd-body">Votre réservation est confirmée après votre accord sur le prix.</p>
           </div>
           <BookingWizard />
         </div>

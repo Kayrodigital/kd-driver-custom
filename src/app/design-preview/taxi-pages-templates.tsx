@@ -188,7 +188,7 @@ function FinalCta({ title, primaryLabel, primaryHref = "/reserver" }: { title: s
 function PricingNote() {
   return (
     <p className="kd-field-hint">
-      Tarif communiqué par téléphone
+      Vous validez le prix avant de confirmer votre réservation.
     </p>
   );
 }
@@ -347,7 +347,7 @@ const vanEntry = vehicleCatalog.find((v) => v.slug === "van")!;
 const taxiVanFaq: KdAccordionItem[] = [
   { q: "Combien de personnes peut transporter votre van ?", a: `Jusqu'à ${vanEntry.passengers} passagers, plus le chauffeur.` },
   { q: "Puis-je réserver plusieurs vans pour un événement ?", a: "Contactez-nous avec la date et le nombre de personnes : nous vous indiquons la disponibilité." },
-  { q: "Le van coûte-t-il plus cher qu'une berline ?", a: "Tarif communiqué par téléphone" },
+  { q: "Le van coûte-t-il plus cher qu'une berline ?", a: "Le prix dépend du trajet et du véhicule choisi. Vous le validez avant de confirmer." },
   { q: "Pouvez-vous attendre pendant l'événement ?", a: "Oui, en mise à disposition à l'heure, sur demande." },
 ];
 

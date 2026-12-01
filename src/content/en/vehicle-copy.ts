@@ -15,6 +15,16 @@ export function getEnglishVehicleLabel(vehicle: VehicleCatalogEntry): string {
   return vehicleLabels[vehicle.slug];
 }
 
+const vehicleBenefits: Record<VehicleCatalogEntry["slug"], string> = {
+  essential: "Comfort for everyday journeys, solo or in a small group.",
+  premium: "More space and comfort for business journeys and transfers.",
+  van: "Room for families, groups and extra luggage.",
+};
+
+export function getEnglishVehicleBenefit(vehicle: VehicleCatalogEntry): string {
+  return vehicleBenefits[vehicle.slug];
+}
+
 export function getEnglishVehicleExamples(vehicle: VehicleCatalogEntry): string[] {
   return vehicle.examples.map((model) => modelNames[model] ?? model);
 }

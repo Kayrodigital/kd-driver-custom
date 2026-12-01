@@ -34,7 +34,7 @@ export const servicePages: ServicePageContent[] = [
     relatedLinksTitle: "Poursuivre votre réservation",
     relatedLinks: [
       { href: "/vehicules", label: "Voir les véhicules disponibles" },
-      { href: "/tarifs", label: "Tarif communiqué par téléphone" },
+      { href: "/tarifs", label: "Votre prix avant de confirmer" },
       { href: "/longues-distances", label: "Trajet au-delà de Lyon" },
     ],
   },
@@ -73,7 +73,7 @@ export const servicePages: ServicePageContent[] = [
       { href: "/transfert-aeroport", label: "Transfert aéroport" },
       { href: "/chauffeur-entreprise", label: "Déplacements professionnels" },
       { href: "/vehicules", label: "Voir les véhicules disponibles" },
-      { href: "/tarifs", label: "Tarif communiqué par téléphone" },
+      { href: "/tarifs", label: "Votre prix avant de confirmer" },
     ],
   },
   {
@@ -193,7 +193,7 @@ export const servicePages: ServicePageContent[] = [
       { href: "/transfert-lyon-paris", label: "Lyon – Paris" },
       { href: "/transfert-stations-ski-depuis-lyon", label: "Transferts stations de ski" },
       { href: "/vehicules", label: "Voir les véhicules disponibles" },
-      { href: "/tarifs", label: "Tarif communiqué par téléphone" },
+      { href: "/tarifs", label: "Votre prix avant de confirmer" },
       { href: "/contact", label: "Nous contacter" },
     ],
   },

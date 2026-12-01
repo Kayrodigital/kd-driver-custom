@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BookingRequestCta } from "@/components/booking/kd/booking-request-cta";
 import { MobileNavTrigger } from "./mobile-nav-trigger";
 import { NavDropdown } from "./nav-dropdown";
 import { SceneImage } from "./scene-image";
@@ -44,7 +45,7 @@ const services: HomeService[] = [
 
 const advantages = [
   { num: "01", title: "Chauffeurs locaux", body: "Une équipe basée à Lyon, à l’écoute de vos habitudes de déplacement." },
-  { num: "02", title: "Tarif communiqué par téléphone", body: "KDRIVE étudie votre trajet et vous appelle pour confirmer le tarif, sans surprise à l’arrivée." },
+  { num: "02", title: "Prix à valider avant confirmation", body: "KDRIVE étudie votre trajet et vous propose un prix avant de confirmer la réservation." },
   { num: "03", title: "Réservation immédiate", body: "Une demande envoyée en quelques secondes, sans compte à créer." },
   { num: "04", title: "Véhicules soignés", body: "Une flotte pensée pour le confort, adaptée à chaque trajet." },
 ];
@@ -142,22 +143,19 @@ export function VehiclesSection() {
         </div>
         <div className="kd-grid-3">
           {vehicleCatalog.map((vehicle) => (
-            <Link key={vehicle.slug} href="/vehicules" className="kd-card kd-card--hover kd-vehicle-card">
+            <article key={vehicle.slug} className="kd-card kd-card--hover kd-vehicle-card">
               <SceneImage src={vehicle.image} alt={vehicle.label} note="photo à venir" className="kd-vehicle-image" sizes="(max-width: 680px) 100vw, (max-width: 1080px) 50vw, 33vw" />
               <div className="kd-vehicle-meta">
                 <h3 className="kd-h4">{vehicle.label}</h3>
                 <small>{vehicle.examples.join(" · ")}</small>
               </div>
-              <p className="kd-body" style={{ fontWeight: 700, margin: 0 }}>Tarif communiqué par téléphone</p>
               <p className="kd-body">{vehicle.body}</p>
-              <span className="kd-card-link">En savoir plus <span aria-hidden="true">→</span></span>
-            </Link>
+              <BookingRequestCta />
+              <Link className="kd-card-link" href="/vehicules">En savoir plus <span aria-hidden="true">→</span></Link>
+            </article>
           ))}
         </div>
         <p className="kd-field-hint" style={{ marginTop: "var(--kd-space-3)" }}>{VEHICLE_EXAMPLES_DISCLAIMER}</p>
-        <p className="kd-body" style={{ marginTop: "var(--kd-space-4)" }}>
-          Tarif communiqué par téléphone.
-        </p>
       </div>
     </section>
   );
@@ -293,7 +291,7 @@ export function ReassuranceList() {
     <ul className="kd-cta-list">
       <li>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
-        Tarif par téléphone
+        Prix à valider avant confirmation
       </li>
       <li>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M3 11l4-4 4 3 3-3 4 4" /><path d="M3 11l3 5 4 2 5-2 3-5" /></svg>
@@ -353,7 +351,7 @@ export function CommercialMessageSection() {
           </div>
         </div>
         <p className="kd-field-hint" style={{ marginTop: "var(--kd-space-4)", textAlign: "center" }}>
-          Votre tarif vous sera communiqué par téléphone avant confirmation.
+          Vous validez le prix avant de confirmer votre réservation.
         </p>
       </div>
     </section>

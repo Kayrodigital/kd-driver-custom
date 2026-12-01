@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { BookingRequestCta } from "@/components/booking/kd/booking-request-cta";
+import { BookingWizard } from "@/components/booking/kd/wizard/booking-wizard";
 import { Breadcrumb, type BreadcrumbItem } from "./breadcrumb";
 import { SceneImage } from "./scene-image";
-import { SiteNav, FooterSection, ReassuranceList } from "./sections";
+import { SiteNav, FooterSection } from "./sections";
 import { KdAccordion, KdLearnMoreAccordion, type KdLearnMoreItem } from "@/components/kd-accordion";
 
 /**
@@ -76,7 +78,7 @@ function PageHero({ eyebrow, title, lead, breadcrumb, showTrustBadge = true }: {
 }
 
 const vehiclesRelatedLinks = [
-  { href: "/tarifs", label: "Tarif communiqué par téléphone" },
+  { href: "/tarifs", label: "Votre prix avant de confirmer" },
   { href: "/transfert-aeroport", label: "Transfert aéroport" },
   { href: "/chauffeur-entreprise", label: "Déplacements professionnels" },
 ];
@@ -99,9 +101,8 @@ export function VehiclesPage({
                 <h3 className="kd-h4">{vehicle.label}</h3>
                 <small>{vehicle.examples.join(" · ")}</small>
               </div>
-              <p className="kd-body" style={{ fontWeight: 700, margin: 0 }}>Tarif communiqué par téléphone</p>
               <p className="kd-body">{vehicle.body}</p>
-              <a className="kd-card-link" href="/reserver">Choisir ma catégorie <span aria-hidden="true">→</span></a>
+              <BookingRequestCta />
             </div>
           ))}
         </div>
@@ -124,14 +125,6 @@ export function VehiclesPage({
   );
 }
 
-const tarifsSteps = [
-  "Vous envoyez votre demande en ligne",
-  "KDRIVE étudie votre trajet",
-  "Nous vous contactons par téléphone",
-  "Nous vous communiquons le tarif",
-  "Vous confirmez votre réservation",
-];
-
 export function TarifsPage({
   framed = true,
   showTrustBadge = true,
@@ -140,48 +133,20 @@ export function TarifsPage({
 }: { framed?: boolean; showTrustBadge?: boolean; learnMoreTitle?: string; learnMoreItems?: KdLearnMoreItem[] } = {}) {
   return (
     <PageShell framed={framed}>
-      <PageHero eyebrow="Tarifs" title="Nos catégories" lead="Tarif communiqué par téléphone après étude de votre trajet." showTrustBadge={showTrustBadge} />
+      <PageHero eyebrow="Demande de trajet" title="Votre prix avant de confirmer" lead="Indiquez votre trajet et sa date. Votre réservation est confirmée après votre accord sur le prix." showTrustBadge={showTrustBadge} />
+      <section id="reserver" className="kd-section kd-on-white" aria-label="Demande de prix">
+        <div className="kd-container"><BookingWizard /></div>
+      </section>
       <section className="kd-section kd-on-cream">
         <div className="kd-container kd-grid-3">
           {vehicleCatalog.map((vehicle) => (
             <div key={vehicle.slug} className="kd-card kd-card--flat">
               <h3 className="kd-h4">{vehicle.label}</h3>
-              <p className="kd-body" style={{ fontWeight: 700, fontSize: "1.1rem" }}>Tarif communiqué par téléphone</p>
+              <p className="kd-body">{vehicle.body}</p>
               <p className="kd-body">{vehicle.examples.join(" · ")}</p>
+              <BookingRequestCta href="#reserver" />
             </div>
           ))}
-        </div>
-      </section>
-      <section className="kd-section kd-on-white">
-        <div className="kd-container">
-          <div className="kd-section-head kd-section-head--center">
-            <p className="kd-eyebrow">Comment ça marche</p>
-            <h2 className="kd-h2">Comment obtenir votre tarif ?</h2>
-          </div>
-          <ol className="kd-grid-3" style={{ listStyle: "none", padding: 0, counterReset: "step" }}>
-            {tarifsSteps.map((step, index) => (
-              <li key={step} className="kd-card kd-card--flat" style={{ display: "grid", gap: 8 }}>
-                <span className="kd-advantage-num">{index + 1}</span>
-                <p className="kd-body" style={{ margin: 0 }}>{step}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="kd-field-hint" style={{ marginTop: "var(--kd-space-4)", maxWidth: 640 }}>
-            Le tarif est communiqué après étude de votre trajet par KDRIVE.
-          </p>
-        </div>
-      </section>
-      <section id="reserver" className="kd-section kd-on-cream">
-        <div className="kd-container kd-cta-split">
-          <div className="kd-cta">
-            <p className="kd-eyebrow">Réservation</p>
-            <h2 className="kd-h2">Demandez votre tarif</h2>
-            <div className="kd-phone-price-actions">
-              <a className="kd-btn kd-btn--primary" href="/reserver">Réserver</a>
-              <a className="kd-btn kd-btn--outline" href="tel:+33688863419">Appeler</a>
-            </div>
-          </div>
-          <ReassuranceList />
         </div>
       </section>
       <RelatedLinks
@@ -193,16 +158,6 @@ export function TarifsPage({
         ]}
       />
       <LearnMoreSection title={learnMoreTitle} items={learnMoreItems} />
-      <section id="reserver" className="kd-section kd-on-dark">
-        <div className="kd-container kd-cta-split">
-          <div className="kd-cta">
-            <p className="kd-eyebrow">Réservation</p>
-            <h2 className="kd-h2">Tarif communiqué par téléphone</h2>
-            <a className="kd-btn kd-btn--gold" href="/reserver">Demander une réservation <span aria-hidden="true">→</span></a>
-          </div>
-          <ReassuranceList />
-        </div>
-      </section>
     </PageShell>
   );
 }
@@ -245,7 +200,7 @@ export function AboutPage({
         title="En savoir plus"
         links={[
           { href: "/vehicules", label: "Voir les véhicules disponibles" },
-          { href: "/tarifs", label: "Tarif communiqué par téléphone" },
+          { href: "/tarifs", label: "Votre prix avant de confirmer" },
           { href: "/contact", label: "Nous contacter" },
         ]}
       />
@@ -294,7 +249,7 @@ export function ContactPage({
         title="Aller plus loin"
         links={[
           { href: "/faq", label: "Consulter la FAQ" },
-          { href: "/tarifs", label: "Tarif communiqué par téléphone" },
+          { href: "/tarifs", label: "Votre prix avant de confirmer" },
           { href: "/vehicules", label: "Voir les véhicules disponibles" },
           { href: "/reserver", label: "Réserver en ligne" },
         ]}
@@ -319,8 +274,8 @@ const faqItems: { q: string; a: string; link?: { href: string; label: string } }
   },
   {
     q: "Comment mon tarif est-il communiqué ?",
-    a: "Après votre demande, KDRIVE étudie votre trajet et vous contacte par téléphone pour vous communiquer le tarif. Vous confirmez ensuite votre réservation en connaissance de cause.",
-    link: { href: "/tarifs", label: "Tarif communiqué par téléphone" },
+    a: "KDRIVE étudie votre trajet et vous propose un prix. Vous le validez avant de confirmer votre réservation.",
+    link: { href: "/tarifs", label: "Votre prix avant de confirmer" },
   },
   {
     q: "Quelles catégories de véhicule puis-je choisir ?",

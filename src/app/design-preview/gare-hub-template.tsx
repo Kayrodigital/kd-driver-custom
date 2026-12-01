@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BookingRequestCta } from "@/components/booking/kd/booking-request-cta";
 import { Breadcrumb } from "./breadcrumb";
 import { SceneImage } from "./scene-image";
 import { SiteNav, FooterSection } from "./sections";
@@ -33,7 +34,7 @@ const stationCards = [
 const organizeSteps = [
   { title: "Indiquez votre trajet", body: "Gare de départ ou d'arrivée, adresse de destination, date et heure de votre train." },
   { title: "Précisez passagers et bagages", body: "Nombre de voyageurs, de bagages et catégorie de véhicule souhaitée." },
-  { title: "KDRIVE confirme votre demande", body: "Après réception, KDRIVE vous contacte par téléphone pour communiquer le tarif et confirmer la réservation." },
+  { title: "Vous validez le prix", body: "Après étude du trajet, votre réservation est confirmée après votre accord sur le prix." },
 ];
 
 const faqItems = [
@@ -51,7 +52,7 @@ const faqItems = [
   },
   {
     q: "Comment obtenir le prix de mon transfert gare ?",
-    a: "KDRIVE vous contacte par téléphone après votre demande pour vous communiquer le tarif, calculé selon la catégorie de véhicule et le trajet, avant toute confirmation.",
+    a: "Le prix dépend du trajet et de la catégorie choisie. Vous le validez avant de confirmer la réservation.",
   },
   {
     q: "Comment signaler un changement d'horaire de train ?",
@@ -137,19 +138,18 @@ export function GareHubPage({ framed = true }: { framed?: boolean } = {}) {
           <p className="kd-eyebrow">Tarifs</p>
           <h2 className="kd-h2">Quel prix pour votre transfert en gare à Lyon ?</h2>
           <p className="kd-body">
-            Le site ne calcule ni n&apos;affiche de prix pour votre transfert gare. Après votre demande, KDRIVE étudie
-            votre trajet grâce au même barème que celui utilisé pour l&apos;ensemble de ses courses, puis vous contacte
-            par téléphone pour vous communiquer le tarif avant toute confirmation.
+            Le prix dépend de votre trajet et de la catégorie choisie. Vous le validez avant de confirmer la réservation.
           </p>
           <div className="kd-grid-3" style={{ marginTop: 8 }}>
             {vehicleCatalog.map((vehicle) => (
               <div key={vehicle.slug} className="kd-card kd-card--flat">
                 <h3 className="kd-h4">{vehicle.label}</h3>
-                <p className="kd-body" style={{ marginTop: 4, fontWeight: 700, color: "var(--kd-gold-ink)" }}>Tarif communiqué par téléphone</p>
+                <p className="kd-body">{vehicle.body}</p>
+                <BookingRequestCta />
               </div>
             ))}
           </div>
-          <Link className="kd-card-link" href="/tarifs">Tarif communiqué par téléphone <span aria-hidden="true">→</span></Link>
+          <Link className="kd-card-link" href="/tarifs">Votre prix avant de confirmer <span aria-hidden="true">→</span></Link>
         </div>
       </section>
 
@@ -188,7 +188,7 @@ export function GareHubPage({ framed = true }: { framed?: boolean } = {}) {
             <li><Link className="kd-card-link" href="/chauffeur-entreprise">Déplacements professionnels <span aria-hidden="true">→</span></Link></li>
             <li><Link className="kd-card-link" href="/longues-distances">Trajet longue distance <span aria-hidden="true">→</span></Link></li>
             <li><Link className="kd-card-link" href="/vehicules">Voir les véhicules disponibles <span aria-hidden="true">→</span></Link></li>
-            <li><Link className="kd-card-link" href="/tarifs">Tarif communiqué par téléphone <span aria-hidden="true">→</span></Link></li>
+            <li><Link className="kd-card-link" href="/tarifs">Votre prix avant de confirmer <span aria-hidden="true">→</span></Link></li>
           </ul>
         </div>
       </section>

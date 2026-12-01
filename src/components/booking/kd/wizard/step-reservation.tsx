@@ -2,13 +2,13 @@
 
 import { SceneImage } from "@/app/design-preview/scene-image";
 import { vehicleCatalog, VEHICLE_EXAMPLES_DISCLAIMER, type VehicleSlug } from "@/domain/pricing/vehicle-catalog";
-import { getEnglishVehicleExamples, getEnglishVehicleLabel } from "@/content/en/vehicle-copy";
+import { getEnglishVehicleBenefit, getEnglishVehicleExamples, getEnglishVehicleLabel } from "@/content/en/vehicle-copy";
 import { RouteMap } from "./route-map";
 import type { useBookingWizard } from "./use-booking-wizard";
 
 /**
  * Fusion des anciennes étapes "Véhicule" et "Options" (5 étapes → 3) :
- * La catégorie est choisie en ligne et le tarif est communiqué par téléphone.
+ * La catégorie est choisie avant la saisie des coordonnées.
  */
 export function StepReservation({ wizard, locale = "fr" }: { wizard: ReturnType<typeof useBookingWizard>; locale?: "fr" | "en" }) {
   const en = locale === "en";
@@ -49,8 +49,8 @@ export function StepReservation({ wizard, locale = "fr" }: { wizard: ReturnType<
               <div className="kd-wizard-vehicle-card-body" style={{ minWidth: 0 }}>
                 <div style={{ display: "flex", gap: 8, alignItems: "baseline", flexWrap: "wrap" }}>
                   <b>{en ? getEnglishVehicleLabel(option) : option.label}</b>
-                  <span style={{ color: "var(--kd-gold)", fontWeight: 700, fontSize: "0.88rem" }}>{en ? "Price given by phone" : "Tarif communiqué par téléphone"}</span>
                 </div>
+                <p className="kd-body">{en ? getEnglishVehicleBenefit(option) : option.body}</p>
                 <p style={{ fontSize: "0.82rem", color: "var(--kd-muted)", margin: "4px 0 0" }}>{(en ? getEnglishVehicleExamples(option) : option.examples).join(" · ")}</p>
                 <p style={{ fontSize: "0.82rem", color: "var(--kd-muted)", margin: "2px 0 0" }}>{option.passengers} {en ? "passengers" : "passagers"} · {option.luggage} {en ? "bags" : "bagages"}</p>
               </div>

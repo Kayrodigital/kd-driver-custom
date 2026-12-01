@@ -27,7 +27,7 @@ function skiFaq(station: string): { q: string; a: string }[] {
 const skiPillarLinks: LocalPageContent["pillarLinks"] = [
   { href: "/transfert-stations-ski-depuis-lyon", label: "Toutes les stations de ski" },
   { href: "/vehicules", label: "Nos véhicules" },
-  { href: "/tarifs", label: "Tarif communiqué par téléphone" },
+  { href: "/tarifs", label: "Votre prix avant de confirmer" },
   { href: "/reserver", label: "Réserver un trajet" },
 ];
 

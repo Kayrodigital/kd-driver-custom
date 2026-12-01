@@ -482,7 +482,9 @@ a:has(> .kd-logo) { text-decoration: none; }
 
 /* ---------- barre d'actions basse (mobile uniquement) ---------- */
 .kd-mobile-action-bar { display: none; }
-.kd-phone-price-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.kd-booking-request-cta { display: grid; justify-items: start; gap: 8px; }
+.kd-booking-request-cta .kd-btn { max-width: 100%; white-space: normal; text-align: center; }
+.kd-booking-request-cta p { margin: 0; }
 @media (max-width: 900px) {
   .kd-mobile-action-bar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
@@ -1217,7 +1219,7 @@ a.kd-card:hover .kd-card-link span { transform: translateX(3px); }
 .kd-signature-pricing-copy { display: grid; gap: 20px; }
 .kd-signature-pricing-copy .kd-h2 { font-size: clamp(2.7rem, 4.5vw, 4.3rem); }
 .kd-signature-pricing-list { border-top: 1px solid var(--kd-line); }
-.kd-signature-pricing-list > div { display: flex; justify-content: space-between; gap: 24px; padding: 19px 0; border-bottom: 1px solid var(--kd-line); }
+.kd-signature-pricing-list > div { display: grid; gap: 8px; padding: 19px 0; border-bottom: 1px solid var(--kd-line); }
 .kd-signature-pricing-list span { font-family: var(--kd-font-display); font-size: 1.35rem; }
 .kd-signature-pricing-list strong { color: var(--kd-gold-ink); font-size: 0.82rem; white-space: nowrap; }
 
