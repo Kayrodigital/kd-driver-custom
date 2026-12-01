@@ -174,6 +174,7 @@ export const arrondissementsPages: LocalPageContent[] = [
     pillarLinks: [
       { href: "/chauffeur-entreprise", label: "Chauffeur entreprise" },
       { href: "/transfert-gare", label: "Transfert gare" },
+      { href: "/blog/reservation-chauffeur-vtc-gare-lyon", label: "Guide de réservation VTC à Lyon Part-Dieu" },
       { href: "/vehicules", label: "Nos véhicules" },
       { href: "/tarifs", label: "Votre prix avant de confirmer" },
       { href: "/reserver", label: "Réserver un trajet" },
