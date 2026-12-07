@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { BrevoOwnerNotifier, type NewBookingEmailPayload } from "@/infrastructure/notifications/owner-notifier";
 
+const smtp = vi.hoisted(() => ({ sendMail: vi.fn(), close: vi.fn(), createTransport: vi.fn() }));
+vi.mock("nodemailer", () => ({ createTransport: smtp.createTransport }));
+
 const payload: NewBookingEmailPayload = {
   reservationId: "11111111-1111-1111-1111-111111111111",
   reference: "KD-20260801-TEST0001",
@@ -35,6 +38,11 @@ function setBrevoEnv() {
 describe("BrevoOwnerNotifier", () => {
   beforeEach(() => {
     process.env = { ...originalEnv };
+    delete process.env.BREVO_SMTP_USER;
+    delete process.env.BREVO_SMTP_KEY;
+    smtp.sendMail.mockReset();
+    smtp.close.mockReset();
+    smtp.createTransport.mockReset().mockReturnValue(smtp);
   });
   afterEach(() => {
     process.env = { ...originalEnv };
@@ -93,6 +101,44 @@ describe("BrevoOwnerNotifier", () => {
     await vi.advanceTimersByTimeAsync(5_000);
     const result = await promise;
     expect(result).toEqual({ outcome: "failed", errorCode: "timeout" });
+  });
+
+  it("utilise le relais SMTP chiffré sans appeler l’API quand les identifiants SMTP sont configurés", async () => {
+    setBrevoEnv();
+    process.env.BREVO_SMTP_USER = "test@smtp-brevo.com";
+    process.env.BREVO_SMTP_KEY = "test-smtp-key";
+    const fetch = vi.fn();
+    vi.stubGlobal("fetch", fetch);
+    smtp.sendMail.mockResolvedValue({ accepted: ["owner@kdrive-vtc-lyon.fr"] });
+
+    await expect(new BrevoOwnerNotifier().notifyNewBooking(payload)).resolves.toEqual({ outcome: "success" });
+    expect(smtp.createTransport).toHaveBeenCalledWith(expect.objectContaining({
+      host: "smtp-relay.brevo.com",
+      port: 465,
+      secure: true,
+    }));
+    expect(smtp.sendMail).toHaveBeenCalledWith(expect.objectContaining({
+      to: { name: "", address: "owner@kdrive-vtc-lyon.fr" },
+      subject: "Nouvelle réservation KDRIVE — KD-20260801-TEST0001",
+    }));
+    expect(smtp.close).toHaveBeenCalledOnce();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("ne tente pas un second envoi par l’API après un échec SMTP", async () => {
+    setBrevoEnv();
+    process.env.BREVO_SMTP_USER = "test@smtp-brevo.com";
+    process.env.BREVO_SMTP_KEY = "test-smtp-key";
+    const fetch = vi.fn();
+    vi.stubGlobal("fetch", fetch);
+    smtp.sendMail.mockRejectedValue(new Error("Relay unavailable"));
+
+    await expect(new BrevoOwnerNotifier().notifyNewBooking(payload)).resolves.toEqual({
+      outcome: "failed",
+      errorCode: "smtp_error",
+    });
+    expect(smtp.close).toHaveBeenCalledOnce();
+    expect(fetch).not.toHaveBeenCalled();
   });
 
   it("n'expose jamais la clé API dans les logs en cas d'échec", async () => {

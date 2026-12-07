@@ -1,4 +1,5 @@
 import "server-only";
+import { getBrevoSmtpCredentials, sendBrevoSmtp } from "./brevo-smtp";
 import { createAdminClient } from "@/infrastructure/supabase/admin-client";
 import type { BookingIncidentCode } from "@/domain/booking/incident";
 
@@ -8,7 +9,19 @@ const incidentKey = (kind: IncidentKind) => `${process.env.VERCEL_ENV === "previ
 
 export async function sendOperationalEmail(to: string | undefined, subject: string, textContent: string) {
   const { BREVO_API_KEY, BREVO_FROM_EMAIL, BREVO_FROM_NAME } = process.env;
-  if (!BREVO_API_KEY || !BREVO_FROM_EMAIL || !to) return false;
+  if (!BREVO_FROM_EMAIL || !to) return false;
+  const smtp = getBrevoSmtpCredentials();
+  if (smtp) {
+    const result = await sendBrevoSmtp(smtp, {
+      fromEmail: BREVO_FROM_EMAIL,
+      fromName: BREVO_FROM_NAME ?? "KDRIVE",
+      toEmail: to,
+      subject,
+      textContent,
+    }, 8_000);
+    return result.outcome === "success";
+  }
+  if (!BREVO_API_KEY) return false;
   const response = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: { "content-type": "application/json", "api-key": BREVO_API_KEY },

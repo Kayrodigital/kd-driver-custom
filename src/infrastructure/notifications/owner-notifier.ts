@@ -1,4 +1,5 @@
 import "server-only";
+import { getBrevoSmtpCredentials, sendBrevoSmtp } from "./brevo-smtp";
 import { buildWhatsAppContactUrl } from "@/domain/booking/whatsapp";
 import { formatDateTimeParis } from "@/lib/format-date";
 
@@ -26,7 +27,7 @@ export type NewBookingEmailPayload = {
 };
 
 export type NotifyOutcome = "success" | "skipped" | "failed";
-export type NotifyErrorCode = "not_configured" | "timeout" | "http_error" | "invalid_response";
+export type NotifyErrorCode = "not_configured" | "timeout" | "http_error" | "invalid_response" | "smtp_error";
 export type NotifyResult = { outcome: NotifyOutcome; errorCode?: NotifyErrorCode };
 
 export interface OwnerNotifier {
@@ -140,14 +141,25 @@ function buildEmailText(payload: NewBookingEmailPayload): string {
 
 export class BrevoOwnerNotifier implements OwnerNotifier {
   async notifyNewBooking(payload: NewBookingEmailPayload): Promise<NotifyResult> {
-    const apiKey = process.env.BREVO_API_KEY;
+    const apiKey = process.env.BREVO_API_KEY ?? "";
     const fromEmail = process.env.BREVO_FROM_EMAIL;
     const fromName = process.env.BREVO_FROM_NAME;
     const ownerEmail = process.env.BREVO_OWNER_EMAIL;
 
-    if (!apiKey || !fromEmail || !fromName || !ownerEmail) {
+    const smtp = getBrevoSmtpCredentials();
+    if ((!smtp && !apiKey) || !fromEmail || !fromName || !ownerEmail) {
       return { outcome: "skipped", errorCode: "not_configured" };
     }
+
+    const message = {
+      fromEmail,
+      fromName,
+      toEmail: ownerEmail,
+      subject: `Nouvelle réservation KDRIVE — ${payload.reference}`,
+      htmlContent: buildEmailHtml(payload),
+      textContent: buildEmailText(payload),
+    };
+    if (smtp) return sendBrevoSmtp(smtp, message, BREVO_TIMEOUT_MS);
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), BREVO_TIMEOUT_MS);
@@ -158,9 +170,9 @@ export class BrevoOwnerNotifier implements OwnerNotifier {
         body: JSON.stringify({
           sender: { name: fromName, email: fromEmail },
           to: [{ email: ownerEmail }],
-          subject: `Nouvelle réservation KDRIVE — ${payload.reference}`,
-          htmlContent: buildEmailHtml(payload),
-          textContent: buildEmailText(payload),
+          subject: message.subject,
+          htmlContent: message.htmlContent,
+          textContent: message.textContent,
         }),
         signal: controller.signal,
       });

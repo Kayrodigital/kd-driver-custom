@@ -1,10 +1,11 @@
 import "server-only";
+import { getBrevoSmtpCredentials, sendBrevoSmtp } from "./brevo-smtp";
 import { buildBookingConfirmedMessage, buildBookingReceivedMessage } from "@/domain/justificatif/justificatif-messages";
 
 const BREVO_TIMEOUT_MS = 5_000;
 
 export type NotifyOutcome = "success" | "skipped" | "failed";
-export type NotifyErrorCode = "not_configured" | "no_recipient_email" | "timeout" | "http_error" | "invalid_response";
+export type NotifyErrorCode = "not_configured" | "no_recipient_email" | "timeout" | "http_error" | "invalid_response" | "smtp_error";
 export type NotifyResult = { outcome: NotifyOutcome; errorCode?: NotifyErrorCode };
 
 export type BookingReceivedEmailPayload = {
@@ -29,15 +30,17 @@ export interface ClientNotifier {
 }
 
 function brevoConfig() {
-  const apiKey = process.env.BREVO_API_KEY;
+  const apiKey = process.env.BREVO_API_KEY ?? "";
   const fromEmail = process.env.BREVO_FROM_EMAIL;
   const fromName = process.env.BREVO_FROM_NAME;
-  if (!apiKey || !fromEmail || !fromName) return null;
-  return { apiKey, fromEmail, fromName };
+  const smtp = getBrevoSmtpCredentials();
+  if ((!smtp && !apiKey) || !fromEmail || !fromName) return null;
+  return { apiKey, smtp, fromEmail, fromName };
 }
 
 async function sendTransactionalEmail(args: {
   apiKey: string;
+  smtp: ReturnType<typeof getBrevoSmtpCredentials>;
   fromEmail: string;
   fromName: string;
   toEmail: string;
@@ -45,6 +48,7 @@ async function sendTransactionalEmail(args: {
   htmlContent: string;
   textContent: string;
 }): Promise<NotifyResult> {
+  if (args.smtp) return sendBrevoSmtp(args.smtp, args, BREVO_TIMEOUT_MS);
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), BREVO_TIMEOUT_MS);
   try {
