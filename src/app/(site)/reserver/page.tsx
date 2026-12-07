@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BookingWizard } from "@/components/booking/kd/wizard/booking-wizard";
+import { BookingFallback } from "@/components/booking/kd/booking-fallback";
 import { SiteNav } from "@/app/design-preview/sections";
 
 export const metadata: Metadata = { title: "Réserver | KDRIVE", robots: { index: false, follow: true } };
@@ -16,6 +17,7 @@ export default function BookingPage() {
             <p className="kd-body">Votre réservation est confirmée après votre accord sur le prix.</p>
           </div>
           <BookingWizard />
+          <BookingFallback />
         </div>
       </main>
     </>

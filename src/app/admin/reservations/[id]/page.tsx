@@ -62,8 +62,8 @@ type ReservationDetail = {
   destination_address: string;
   destination_latitude: number | null;
   destination_longitude: number | null;
-  distance_meters: number;
-  duration_seconds: number;
+  distance_meters: number | null;
+  duration_seconds: number | null;
   is_airport_trip: boolean;
   passengers: number;
   luggage: number;
@@ -265,8 +265,8 @@ export default async function ReservationDetailPage({ params, searchParams }: { 
             <p className="kd-admin-fiche-row"><span>Départ</span><span>{reservation.pickup_address}</span></p>
             <p className="kd-admin-fiche-row"><span>Destination</span><span>{reservation.destination_address}</span></p>
             <p className="kd-admin-fiche-row"><span>Date et heure</span><span>{formatDateTimeParis(reservation.pickup_at, { dateStyle: "full", timeStyle: "short" })}</span></p>
-            <p className="kd-admin-fiche-row"><span>Distance</span><span>{(reservation.distance_meters / 1000).toFixed(1)} km</span></p>
-            <p className="kd-admin-fiche-row"><span>Durée</span><span>≈ {Math.round(reservation.duration_seconds / 60)} min</span></p>
+            <p className="kd-admin-fiche-row"><span>Distance</span><span>{reservation.distance_meters === null ? "À vérifier" : `${(reservation.distance_meters / 1000).toFixed(1)} km`}</span></p>
+            <p className="kd-admin-fiche-row"><span>Durée</span><span>{reservation.duration_seconds === null ? "À vérifier" : `≈ ${Math.round(reservation.duration_seconds / 60)} min`}</span></p>
             {mapsLink && <a href={mapsLink} target="_blank" rel="noreferrer" className="kd-card-link">Voir l’itinéraire sur Google Maps →</a>}
 
             <h2 className="kd-h4" style={{ marginTop: 8 }}>Véhicule et passagers</h2>
@@ -281,15 +281,15 @@ export default async function ReservationDetailPage({ params, searchParams }: { 
             <h2 className="kd-h4" style={{ marginTop: 8 }}>Calculateur interne KDRIVE</h2>
             <p className="kd-field-hint" style={{ margin: "0 0 8px" }}>Réservé à l’usage interne — jamais montré au client.</p>
             <p className="kd-admin-fiche-row"><span>Catégorie</span><span>{vehicle?.label ?? "—"}</span></p>
-            <p className="kd-admin-fiche-row"><span>Distance</span><span>{(reservation.distance_meters / 1000).toFixed(1)} km</span></p>
-            <p className="kd-admin-fiche-row"><span>Durée</span><span>≈ {Math.round(reservation.duration_seconds / 60)} min</span></p>
+            <p className="kd-admin-fiche-row"><span>Distance</span><span>{reservation.distance_meters === null ? "À vérifier" : `${(reservation.distance_meters / 1000).toFixed(1)} km`}</span></p>
+            <p className="kd-admin-fiche-row"><span>Durée</span><span>{reservation.duration_seconds === null ? "À vérifier" : `≈ ${Math.round(reservation.duration_seconds / 60)} min`}</span></p>
             <p className="kd-admin-fiche-row"><span>Type de trajet</span><span>{tripTypeLabel(pricing?.tripType ?? null) ?? "—"}</span></p>
             <p className="kd-admin-fiche-row"><span>Tarif recommandé</span><span>{reservation.pricing_mode === "quote" ? "Sur devis" : formatEuros(reservation.estimated_price_cents ?? 0)}</span></p>
             {pricing && <p className="kd-admin-fiche-row"><span>Minimum appliqué</span><span>{minimumApplied(pricing) ? "Oui" : "Non"}</span></p>}
             <p className="kd-admin-fiche-row"><span>Tarif proposé</span><span>{reservation.confirmed_price_cents !== null ? formatEuros(reservation.confirmed_price_cents) : "Non défini"}</span></p>
             <p className="kd-admin-fiche-row"><span>Tarif confirmé</span><span>{reservation.confirmed_price_cents !== null ? formatEuros(reservation.confirmed_price_cents) : "Non confirmé"}</span></p>
             <p className="kd-admin-fiche-row"><span>État tarifaire</span><span>{reservation.pricing_status ? (pricingStatusLabels[reservation.pricing_status] ?? reservation.pricing_status) : "—"}</span></p>
-            {RECALCULABLE_PRICING_STATUSES.has(reservation.pricing_status ?? "") && (
+            {reservation.distance_meters !== null && reservation.duration_seconds !== null && RECALCULABLE_PRICING_STATUSES.has(reservation.pricing_status ?? "") && (
               <form action={recalculatePriceWithId} style={{ marginTop: 6 }}>
                 <button type="submit" className="kd-btn kd-btn--outline kd-btn--sm">Recalculer le tarif</button>
               </form>

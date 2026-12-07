@@ -1,7 +1,9 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { z } from "zod";
 import { routeRequestSchema } from "@/domain/maps/route";
 import { GoogleRoutesProvider } from "@/infrastructure/maps/google-routes-provider";
+import { RouteProviderError } from "@/domain/booking/incident";
+import { notifyIncident } from "@/infrastructure/notifications/booking-alerts";
 
 const schema = routeRequestSchema.extend({ isAirportTrip: z.boolean().default(false) });
 
@@ -13,12 +15,16 @@ const schema = routeRequestSchema.extend({ isAirportTrip: z.boolean().default(fa
  */
 export async function POST(request: Request) {
   try {
-    const input = schema.parse(await request.json());
+    const input = schema.parse(await request.json().catch(() => null));
     const route = await new GoogleRoutesProvider().calculateRoute(input);
     return NextResponse.json({ route });
   } catch (error) {
-    if (error instanceof z.ZodError || error instanceof RangeError) return NextResponse.json({ error: "Trajet invalide ou introuvable." }, { status: 400 });
-    console.error("booking_options_failed", error);
-    return NextResponse.json({ error: "Calcul d’itinéraire indisponible." }, { status: 503 });
+    if (error instanceof z.ZodError) return NextResponse.json({ code: "INVALID_INPUT", error: "Trajet invalide." }, { status: 400 });
+    const incident = error instanceof RouteProviderError
+      ? { code: error.code, googleStatus: error.googleStatus, durationMs: error.durationMs }
+      : { code: "INTERNAL" as const };
+    after(() => notifyIncident("routes", incident));
+    const status = incident.code === "ROUTE_NOT_FOUND" ? 422 : incident.code === "TIMEOUT" ? 504 : 503;
+    return NextResponse.json({ code: incident.code, error: "Calcul d’itinéraire indisponible." }, { status });
   }
 }

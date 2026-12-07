@@ -5,6 +5,7 @@ import { calculatePrice } from "@/domain/pricing/pricing-engine";
 import { pricingConfig } from "@/domain/pricing/pricing-config";
 import { vehicleCatalog } from "@/domain/pricing/vehicle-catalog";
 import type { MapsProvider } from "@/infrastructure/maps/maps-provider";
+import { RouteProviderError } from "@/domain/booking/incident";
 
 export type ReservationStatus = "new" | "quote_requested";
 
@@ -18,7 +19,7 @@ export type PricingStatus = "estimated" | "pending_confirmation" | "confirmed" |
 export type ReservationRecord = {
   reference: string;
   request: ReservationRequest;
-  route: RouteResult;
+  route: RouteResult | null;
   pricing: ReturnType<typeof calculatePrice>;
   status: ReservationStatus;
   pricingStatus: PricingStatus;
@@ -50,19 +51,30 @@ function composeNotes(request: ReservationRequest): string {
 export async function createReservation(untrustedInput: unknown, repository: ReservationRepository, maps: MapsProvider, now = new Date()) {
   const request = reservationRequestSchema.parse(untrustedInput);
   if (new Date(request.pickupAt).getTime() <= now.getTime()) throw new RangeError("La date de prise en charge doit être dans le futur.");
-  const route = await maps.calculateRoute({ pickup: request.pickup, destination: request.destination });
+  let route: RouteResult | null = null;
+  let routeError: RouteProviderError | null = null;
+  try {
+    route = await maps.calculateRoute({ pickup: request.pickup, destination: request.destination });
+  } catch (error) {
+    if (!(error instanceof RouteProviderError)) throw error;
+    routeError = error;
+  }
   // Détection par place_id/alias en priorité (cf. airport-detection.ts) ;
   // le numéro de vol ne reste qu'un signal complémentaire de dernier
   // recours. Le tarif reste toujours vérifiable et ajustable par le
   // propriétaire dans l'admin — cf. docs/CLIENT_CONTENT_VALIDATION.md.
   const isAirportTrip = detectAirportTrip({ pickup: request.pickup, destination: request.destination, flightNumber: request.flightNumber });
-  const pricing = calculatePrice({ category: request.vehicleSlug, distanceMeters: route.distanceMeters, durationSeconds: route.durationSeconds, isAirportTrip }, pricingConfig);
+  const pricing: ReturnType<typeof calculatePrice> = route
+    ? calculatePrice({ category: request.vehicleSlug, distanceMeters: route.distanceMeters, durationSeconds: route.durationSeconds, isAirportTrip }, pricingConfig)
+    : { mode: "quote", currency: "EUR", category: request.vehicleSlug, distanceMeters: null, durationSeconds: null,
+        tripType: null, totalCents: null, lines: [], quoteReason: "route_unavailable", ruleVersion: pricingConfig.version };
   const status: ReservationStatus = pricing.mode === "quote" ? "quote_requested" : "new";
   const pricingStatus: PricingStatus = pricing.mode === "quote" ? "quote_required" : "estimated";
-  const composedNotes = composeNotes(request);
+  const composedNotes = [route ? "" : "Itinéraire et prix à confirmer. Vérifier les adresses saisies.", composeNotes(request)].filter(Boolean).join(" — ");
   const result = await repository.create({ reference: createReference(now), request, route, pricing, status, pricingStatus, isAirportTrip, composedNotes });
   return {
     ...result,
+    routeError,
     summary: {
       pickupAddress: request.pickup.address,
       destinationAddress: request.destination.address,
@@ -71,7 +83,7 @@ export async function createReservation(untrustedInput: unknown, repository: Res
       vehicleSlug: request.vehicleSlug,
       passengers: request.passengers,
       luggage: request.luggage,
-      pricing,
+      ...(route ? {} : { priceStatus: "A_CONFIRMER" as const }),
     },
     // Réservé à l'orchestration des notifications propriétaire côté Route
     // Handler (cf. src/app/api/reservations/route.ts) : ne pas renvoyer
@@ -83,8 +95,8 @@ export async function createReservation(untrustedInput: unknown, repository: Res
       pickupAddress: request.pickup.address,
       destinationAddress: request.destination.address,
       pickupAt: request.pickupAt,
-      distanceMeters: route.distanceMeters,
-      durationSeconds: route.durationSeconds,
+      distanceMeters: route?.distanceMeters ?? null,
+      durationSeconds: route?.durationSeconds ?? null,
       vehicleLabel: vehicleCatalog.find((v) => v.slug === request.vehicleSlug)?.label ?? request.vehicleSlug,
       passengers: request.passengers,
       luggage: request.luggage,

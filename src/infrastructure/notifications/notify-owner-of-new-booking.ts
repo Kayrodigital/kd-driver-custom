@@ -21,8 +21,8 @@ export type NewBookingNotificationContext = {
   pickupAddress: string;
   destinationAddress: string;
   pickupAt: string;
-  distanceMeters: number;
-  durationSeconds: number;
+  distanceMeters: number | null;
+  durationSeconds: number | null;
   vehicleLabel: string;
   passengers: number;
   luggage: number;
@@ -68,7 +68,7 @@ export async function notifyOwnerOfNewBooking(
     passengers: context.passengers,
     luggage: context.luggage,
     optionsSummary: context.optionsSummary,
-    estimatedPriceLabel: PRICE_TO_CALCULATE_LABEL,
+    estimatedPriceLabel: context.distanceMeters === null ? "À confirmer · vérifier les adresses saisies" : PRICE_TO_CALCULATE_LABEL,
     confirmedPriceLabel: null,
     status: context.status,
   };

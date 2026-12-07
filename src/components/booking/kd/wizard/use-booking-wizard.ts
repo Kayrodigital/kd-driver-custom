@@ -5,6 +5,7 @@ import { emptyAddress, type AddressValue } from "@/domain/booking/address";
 import { defaultBookingDateTime } from "@/domain/booking/booking-defaults";
 import type { VehicleSlug } from "@/domain/pricing/vehicle-catalog";
 import { trackEvent } from "@/lib/analytics/gtag";
+import { reportBookingError } from "../../report-booking-error";
 
 /**
  * 3 étapes (Trajet / Réservation / Coordonnées), au lieu des 5 précédentes :
@@ -107,20 +108,27 @@ export function useBookingWizard(locale: "fr" | "en" = "fr") {
   async function submitSearch(overridePickup?: AddressValue, overrideDestination?: AddressValue) {
     const searchPickup = overridePickup ?? pickup;
     const searchDestination = overrideDestination ?? destination;
-    if (searchPickup.address.length < 3 || searchDestination.address.length < 3) return;
+    if (searchPickup.address.length < 3 || searchDestination.address.length < 3 || searchBusy) return;
     setSearchBusy(true); setSearchError("");
     try {
       const response = await fetch("/api/booking/options", {
         method: "POST",
+        signal: AbortSignal.timeout(11_000),
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ pickup: searchPickup, destination: searchDestination, isAirportTrip: looksLikeAirport(searchPickup.address) || looksLikeAirport(searchDestination.address) }),
       });
       const payload = await response.json();
-      if (!response.ok) throw new Error(payload.error);
-      setRoute(payload.route);
+      if (response.status === 400) {
+        setSearchError(locale === "en" ? "Please check both addresses." : "Vérifiez les deux adresses saisies.");
+        return;
+      }
+      if (!response.ok || !payload.route) reportBookingError(payload.code);
+      setRoute(response.ok ? payload.route ?? null : null);
       setStep(2);
     } catch {
-      setSearchError(locale === "en" ? "We could not calculate this journey. Please check the addresses." : "Impossible de calculer ce trajet. Vérifiez les adresses.");
+      reportBookingError("ROUTE_NETWORK");
+      setRoute(null);
+      setStep(2);
     } finally {
       setSearchBusy(false);
     }
@@ -192,10 +200,12 @@ export function useBookingWizard(locale: "fr" | "en" = "fr") {
         }),
       });
       const payload = await response.json();
-      if (!response.ok) throw new Error(payload.error);
+      if (!response.ok) throw new Error(payload.code ?? "INTERNAL");
+      trackEvent("booking_submit");
       sessionStorage.setItem(`reservation:${payload.reference}`, JSON.stringify(payload.summary));
       window.location.assign(locale === "en" ? `/en/booking/confirmation/${payload.reference}` : `/reservation/confirmation/${payload.reference}`);
-    } catch {
+    } catch (error) {
+      reportBookingError(error instanceof Error ? error.message : "INTERNAL", false);
       setSubmitError(locale === "en" ? "Your request could not be sent. Please try again." : "La demande n’a pas pu être envoyée. Réessayez.");
       submittingRef.current = false;
       setSubmitBusy(false);

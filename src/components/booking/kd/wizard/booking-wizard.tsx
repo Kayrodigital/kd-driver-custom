@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect } from "react";
+import { trackEvent } from "@/lib/analytics/gtag";
 import { StepIdentification } from "./step-identification";
 import { StepReservation } from "./step-reservation";
 import { StepSearch } from "./step-search";
@@ -7,6 +9,7 @@ import { useBookingWizard } from "./use-booking-wizard";
 
 export function BookingWizard({ locale = "fr" }: { locale?: "fr" | "en" }) {
   const wizard = useBookingWizard(locale);
+  useEffect(() => { trackEvent("booking_step", { step: wizard.step }); }, [wizard.step]);
 
   return (
     <div className="kd-card" style={{ maxWidth: 560, margin: "0 auto" }}>
