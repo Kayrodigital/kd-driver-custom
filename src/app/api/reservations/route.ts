@@ -11,6 +11,7 @@ import { GoogleRoutesProvider } from "@/infrastructure/maps/google-routes-provid
 import { SupabaseReservationRepository } from "@/infrastructure/supabase/booking-repository";
 import { checkRateLimit } from "@/infrastructure/rate-limit/supabase-rate-limiter";
 import { getClientIp } from "@/infrastructure/rate-limit/client-ip";
+import { notifyIncident } from "@/infrastructure/notifications/booking-alerts";
 
 // Création de réservation : action rare et délibérée pour un utilisateur
 // légitime — 5 par IP sur 10 minutes laisse de la marge (essais, erreurs
@@ -19,19 +20,22 @@ const RATE_LIMIT_WINDOW_SECONDS = 600;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 
 export async function POST(request: Request) {
-  const ip = getClientIp(request);
-  const { allowed, retryAfterSeconds } = await checkRateLimit(`reservations:${ip}`, RATE_LIMIT_WINDOW_SECONDS, RATE_LIMIT_MAX_REQUESTS);
-  if (!allowed) {
-    return NextResponse.json(
-      { error: "Trop de demandes. Réessayez dans quelques minutes." },
-      { status: 429, headers: retryAfterSeconds ? { "Retry-After": String(retryAfterSeconds) } : undefined },
-    );
-  }
-
   try {
+    const ip = getClientIp(request);
+    const { allowed, retryAfterSeconds } = await checkRateLimit(`reservations:${ip}`, RATE_LIMIT_WINDOW_SECONDS, RATE_LIMIT_MAX_REQUESTS);
+    if (!allowed) {
+      return NextResponse.json(
+        { error: "Trop de demandes. Réessayez dans quelques minutes." },
+        { status: 429, headers: retryAfterSeconds ? { "Retry-After": String(retryAfterSeconds) } : undefined },
+      );
+    }
+
     const repository = new SupabaseReservationRepository();
-    const result = await createReservation(await request.json(), repository, new GoogleRoutesProvider());
-    const { notificationContext, ...clientResult } = result;
+    const result = await createReservation(await request.json().catch(() => null), repository, new GoogleRoutesProvider());
+    const { notificationContext, routeError, ...clientResult } = result;
+    if (routeError) {
+      after(() => notifyIncident("routes", { code: routeError.code, googleStatus: routeError.googleStatus, durationMs: routeError.durationMs }));
+    }
 
     if (result.created) {
       after(() =>
@@ -57,7 +61,7 @@ export async function POST(request: Request) {
     return NextResponse.json(clientResult, { status: result.created ? 201 : 200 });
   } catch (error) {
     if (error instanceof z.ZodError || error instanceof RangeError) return NextResponse.json({ error: "Réservation invalide." }, { status: 400 });
-    console.error("reservation_creation_failed", error);
-    return NextResponse.json({ error: "Réservation momentanément indisponible." }, { status: 503 });
+    after(() => notifyIncident("reservation", { code: "INTERNAL" }));
+    return NextResponse.json({ code: "INTERNAL", error: "Réservation momentanément indisponible." }, { status: 503 });
   }
 }

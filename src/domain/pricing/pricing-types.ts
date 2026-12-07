@@ -20,12 +20,12 @@ export type PricingResult = {
   mode: PricingMode;
   currency: "EUR";
   category: string;
-  distanceMeters: number;
-  durationSeconds: number;
+  distanceMeters: number | null;
+  durationSeconds: number | null;
   tripType: TripType | null;
   totalCents: number | null;
   lines: PriceLine[];
-  quoteReason: "category" | null;
+  quoteReason: "category" | "route_unavailable" | null;
   ruleVersion: string;
 };
 

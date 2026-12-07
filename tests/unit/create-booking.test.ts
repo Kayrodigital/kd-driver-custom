@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createReservation, type ReservationRecord, type ReservationRepository } from "@/application/create-booking";
 import { FakeMapsProvider } from "@/infrastructure/maps/fake-maps-provider";
+import { RouteProviderError } from "@/domain/booking/incident";
 
 class MemoryRepository implements ReservationRepository {
   records = new Map<string, ReservationRecord>();
@@ -22,7 +23,7 @@ describe("createReservation", () => {
     Reflect.deleteProperty(withoutVehicle, "vehicleSlug");
     await createReservation(withoutVehicle, repository, new FakeMapsProvider({ distanceMeters: 10_000, durationSeconds: 1_200 }), new Date("2029-01-01"));
     const record = repository.records.values().next().value;
-    expect(record?.route.distanceMeters).toBe(10_000);
+    expect(record?.route?.distanceMeters).toBe(10_000);
     expect(record?.request.vehicleSlug).toBe("essential");
     expect(record?.pricing.totalCents).toBe(3_000);
     expect(record?.status).toBe("new");
@@ -48,8 +49,9 @@ describe("createReservation", () => {
 
   it("ajoute l'option Fauteuil roulant aux notes, sans supplément tarifaire", async () => {
     const repository = new MemoryRepository();
-    const withoutOption = await createReservation(validRequest, repository, new FakeMapsProvider({ distanceMeters: 10_000, durationSeconds: 1_200 }), new Date("2029-01-01"));
-    const withOption = await createReservation(
+    await createReservation(validRequest, repository, new FakeMapsProvider({ distanceMeters: 10_000, durationSeconds: 1_200 }), new Date("2029-01-01"));
+    const withoutOption = repository.records.get(validRequest.idempotencyKey);
+    await createReservation(
       { ...validRequest, idempotencyKey: "cdb9b788-e9ed-4eeb-a6b0-7604e1206b7e", wheelchair: true },
       repository,
       new FakeMapsProvider({ distanceMeters: 10_000, durationSeconds: 1_200 }),
@@ -57,7 +59,25 @@ describe("createReservation", () => {
     );
     const recordWithOption = repository.records.get("cdb9b788-e9ed-4eeb-a6b0-7604e1206b7e");
     expect(recordWithOption?.composedNotes).toContain("Fauteuil roulant");
-    expect(recordWithOption?.pricing.totalCents).toBe(withoutOption.summary.pricing.totalCents);
+    expect(recordWithOption?.pricing.totalCents).toBe(withoutOption?.pricing.totalCents);
+  });
+
+  it("enregistre une demande complète sans itinéraire ni montant si Google refuse", async () => {
+    const repository = new MemoryRepository();
+    const maps = { calculateRoute: async () => { throw new RouteProviderError("ROUTE_PROVIDER_DENIED", 403); } };
+    const input = {
+      ...validRequest,
+      pickup: { ...validRequest.pickup, source: "manual", placeId: null, latitude: null, longitude: null },
+    };
+    const result = await createReservation(input, repository, maps, new Date("2029-01-01"));
+    const record = repository.records.get(input.idempotencyKey);
+    expect(record?.route).toBeNull();
+    expect(record?.request.pickup).toEqual(input.pickup);
+    expect(record?.pricing.totalCents).toBeNull();
+    expect(record?.pricingStatus).toBe("quote_required");
+    expect(result.summary.priceStatus).toBe("A_CONFIRMER");
+    expect(result.notificationContext.distanceMeters).toBeNull();
+    expect(result.notificationContext.pickupAddress).toBe(input.pickup.address);
   });
 
   it("reste idempotent", async () => {

@@ -11,6 +11,7 @@ import {
 } from "@/infrastructure/maps/google-maps-loader";
 import { CONSENT_CHANGE_EVENT, GOOGLE_MAPS_SERVICE, requestServiceConsent } from "@/lib/privacy/consent";
 import { useCurrentLocation } from "./use-current-location";
+import { reportBookingError } from "./report-booking-error";
 
 function suggestionIcon(types: string[]): string {
   if (types.includes("airport")) return "✈";
@@ -59,10 +60,13 @@ export function AddressAutocomplete({ label, value, onChange, allowGeolocation =
       } catch (error) {
         if (requestIdRef.current !== requestId) return;
         const consentRequired = error instanceof GoogleMapsConsentRequiredError;
+        if (!consentRequired) reportBookingError("PLACES_UNAVAILABLE");
+        setSuggestions([]);
+        setOpen(false);
         setMapsConsentRequired(consentRequired);
         setLoadError(consentRequired
           ? (locale === "en" ? "Google address suggestions require your consent. Manual entry remains available." : "Les suggestions Google nécessitent votre accord. La saisie manuelle reste disponible.")
-          : (locale === "en" ? "Address suggestions are unavailable. Please enter the address manually." : "L’autocomplétion est indisponible. Utilisez la saisie manuelle."));
+          : (locale === "en" ? "Enter the full address and we will check it for you." : "Saisissez l’adresse complète, nous la vérifions pour vous."));
       }
     }, 220);
     return () => clearTimeout(timeout);
@@ -80,10 +84,15 @@ export function AddressAutocomplete({ label, value, onChange, allowGeolocation =
     setOpen(false);
     setSuggestions([]);
     sessionRef.current = null;
-    const place = prediction.toPlace();
-    await place.fetchFields({ fields: ["id", "formattedAddress", "location"] });
-    if (!place.formattedAddress || !place.location) return;
-    onChangeRef.current({ address: place.formattedAddress, latitude: place.location.lat(), longitude: place.location.lng(), placeId: place.id ?? null, source: "autocomplete", accuracyMeters: null });
+    try {
+      const place = prediction.toPlace();
+      await place.fetchFields({ fields: ["id", "formattedAddress", "location"] });
+      if (!place.formattedAddress || !place.location) return;
+      onChangeRef.current({ address: place.formattedAddress, latitude: place.location.lat(), longitude: place.location.lng(), placeId: place.id ?? null, source: "autocomplete", accuracyMeters: null });
+    } catch (error) {
+      if (!(error instanceof GoogleMapsConsentRequiredError)) reportBookingError("PLACES_UNAVAILABLE");
+      setLoadError(locale === "en" ? "Enter the full address and we will check it for you." : "Saisissez l’adresse complète, nous la vérifions pour vous.");
+    }
   }
 
   function selectPopularDestination(destination: (typeof popularDestinations)[number]) {
@@ -171,7 +180,8 @@ export function AddressAutocomplete({ label, value, onChange, allowGeolocation =
       )}
       {allowGeolocation && <button type="button" className="locate-mobile" onClick={locate} disabled={location.loading}>📍 {location.loading ? (locale === "en" ? "Locating…" : "Localisation…") : (locale === "en" ? "Use my current location" : "Utiliser ma position actuelle")}</button>}
       {detected && <div className="location-confirm" role="status"><span>{locale === "en" ? "Detected address" : "Adresse détectée"} : {detected.address}</span><button type="button" onClick={() => { onChange(detected); setDetected(null); }}>{locale === "en" ? "Confirm this address" : "Confirmer cette adresse"}</button></div>}
-      {(location.error || loadError) && <p className="field-error" role="alert">{location.error || loadError}</p>}
+      {location.error && <p className="field-error" role="alert">{location.error}</p>}
+      {loadError && <p className="kd-field-hint" role="status">{loadError}</p>}
       {mapsConsentRequired && (
         <button
           type="button"

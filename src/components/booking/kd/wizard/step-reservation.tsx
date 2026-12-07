@@ -33,6 +33,8 @@ export function StepReservation({ wizard, locale = "fr" }: { wizard: ReturnType<
       )}
 
       <RouteMap pickup={wizard.pickup} destination={wizard.destination} route={wizard.route} locale={locale} />
+      {/* TODO_CLIENT : valider la formulation avant d’ajouter une promesse de délai ou de prix fixe. */}
+      {!wizard.route && <p className="kd-field-hint" role="status">{en ? "We’ll check your journey and confirm the price with you before departure." : "Nous vérifions votre trajet et convenons du prix avec vous avant le départ."}</p>}
 
       <div style={{ display: "grid", gap: 12 }}>
         {vehicleCatalog.map((option) => {

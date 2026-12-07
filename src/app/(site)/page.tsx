@@ -1,4 +1,5 @@
 import { HeroSearchForm } from "@/components/booking/kd/wizard/hero-search-form";
+import { BookingFallback } from "@/components/booking/kd/booking-fallback";
 import { SceneImage } from "@/app/design-preview/scene-image";
 import { TrustBadge } from "@/app/design-preview/trust-badge";
 import { ReviewsSection } from "@/app/design-preview/reviews-section";
@@ -42,6 +43,7 @@ export default function HomePage() {
           </div>
           <div className="kd-hero-form-card">
             <HeroSearchForm tone="dark" />
+            <BookingFallback dark />
           </div>
           <p className="kd-hero-reassurance">
             <span className="kd-hero-reassurance-item">

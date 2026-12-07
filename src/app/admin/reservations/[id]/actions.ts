@@ -102,7 +102,7 @@ export async function recalculatePrice(id: string) {
     return;
   }
   const vehicle = Array.isArray(data.vehicles) ? data.vehicles[0] : data.vehicles;
-  if (!vehicle?.slug) { backTo(id, { error: "invalid_transition" }); return; }
+  if (!vehicle?.slug || data.distance_meters == null || data.duration_seconds == null) { backTo(id, { error: "invalid_transition" }); return; }
 
   const pricing = calculatePrice(
     { category: vehicle.slug, distanceMeters: data.distance_meters, durationSeconds: data.duration_seconds, isAirportTrip: data.is_airport_trip },

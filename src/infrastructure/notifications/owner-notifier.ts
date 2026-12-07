@@ -14,8 +14,8 @@ export type NewBookingEmailPayload = {
   pickupAddress: string;
   destinationAddress: string;
   pickupAt: string;
-  distanceMeters: number;
-  durationSeconds: number;
+  distanceMeters: number | null;
+  durationSeconds: number | null;
   vehicleLabel: string;
   passengers: number;
   luggage: number;
@@ -75,8 +75,8 @@ function buildEmailHtml(payload: NewBookingEmailPayload): string {
     row("Départ", escapeHtml(payload.pickupAddress)),
     row("Destination", escapeHtml(payload.destinationAddress)),
     row("Date et heure", formatDateTime(payload.pickupAt)),
-    row("Distance", `${(payload.distanceMeters / 1000).toFixed(1)} km`),
-    row("Durée", `≈ ${Math.round(payload.durationSeconds / 60)} min`),
+    row("Distance", payload.distanceMeters === null ? "À vérifier" : `${(payload.distanceMeters / 1000).toFixed(1)} km`),
+    row("Durée", payload.durationSeconds === null ? "À vérifier" : `≈ ${Math.round(payload.durationSeconds / 60)} min`),
     row("Catégorie", escapeHtml(payload.vehicleLabel)),
     row("Passagers", String(payload.passengers)),
     row("Bagages", String(payload.luggage)),
@@ -124,8 +124,8 @@ function buildEmailText(payload: NewBookingEmailPayload): string {
     `Départ : ${payload.pickupAddress}`,
     `Destination : ${payload.destinationAddress}`,
     `Date et heure : ${formatDateTime(payload.pickupAt)}`,
-    `Distance : ${(payload.distanceMeters / 1000).toFixed(1)} km`,
-    `Durée : ≈ ${Math.round(payload.durationSeconds / 60)} min`,
+    payload.distanceMeters === null ? "Distance : à vérifier" : `Distance : ${(payload.distanceMeters / 1000).toFixed(1)} km`,
+    payload.durationSeconds === null ? "Durée : à vérifier" : `Durée : ≈ ${Math.round(payload.durationSeconds / 60)} min`,
     `Catégorie : ${payload.vehicleLabel}`,
     `Passagers : ${payload.passengers}`,
     `Bagages : ${payload.luggage}`,
