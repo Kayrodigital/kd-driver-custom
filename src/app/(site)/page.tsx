@@ -12,7 +12,6 @@ import {
   FooterSection,
   ImmediateRideSection,
   MobilityFlowSection,
-  ServicesSection,
   SiteNav,
   UpcomingEventsSection,
   VehiclesSection,
@@ -20,9 +19,10 @@ import {
 } from "@/app/design-preview/sections";
 
 import { buildMetadata } from "@/lib/seo/page-metadata";
+import { HomeServicesSection } from "./home-services";
 
 export const metadata = buildMetadata({
-  title: "KDRIVE — Chauffeur privé à Lyon",
+  title: "VTC Lyon & chauffeur privé — aéroport, gares | Kdrive Lyon",
   description: "Réservation de chauffeur privé premium à Lyon : transferts aéroport et gare, entreprise, mise à disposition.",
   path: "/",
   languages: { fr: "/", en: "/en", "x-default": "/" },
@@ -38,8 +38,8 @@ export default function HomePage() {
         <div className="kd-container kd-hero-inner">
           <div className="kd-hero-copy">
             <p className="kd-eyebrow">Chauffeur privé · Lyon</p>
-            <h1 className="kd-h1">Votre chauffeur privé pour Lyon, sans compromis.</h1>
-            <p className="kd-lead">Aéroport, gares, rendez-vous professionnels, salons : réservez en quelques instants, KDRIVE confirme la disponibilité et le tarif.</p>
+            <h1 className="kd-h1">Chauffeur VTC à Lyon, aéroport et gares</h1>
+            <p className="kd-lead"><strong>Sans compromis.</strong><br />Aéroport, gares, rendez-vous professionnels, salons : réservez en quelques instants, KDRIVE confirme la disponibilité et le tarif.</p>
           </div>
           <div className="kd-hero-form-card">
             <HeroSearchForm tone="dark" />
@@ -64,7 +64,7 @@ export default function HomePage() {
       </section>
 
       <CommercialMessageSection />
-      <ServicesSection />
+      <HomeServicesSection />
       <AdvantagesSection />
       <VehiclesSection />
       <ReviewsSection />
