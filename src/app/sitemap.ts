@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { skiTransfers, skiUpdatedAt } from "./(site)/[slug]/ski/content";
 import { SITE_URL } from "@/lib/seo/site";
 import { blogCategories, indexableArticles } from "@/domain/blog/registry";
 import { allDestinationPages } from "@/app/design-preview/destinations-registry";
@@ -22,7 +23,7 @@ import { isIndexable } from "@/lib/seo/editorial-status";
  */
 const FILE_DATE = {
   /** src/app/(site)/*: pages statiques sans registre dédié. */
-  home: "2026-09-25",
+  home: "2026-12-08",
   aPropos: "2026-08-02",
   chauffeurEntreprise: "2026-08-02",
   sirha: "2026-10-06",
@@ -102,7 +103,7 @@ export function sitemapEntries(): MetadataRoute.Sitemap {
     .filter((page) => isIndexable(page.editorialStatus, page.noIndex))
     .map((page) => ({
       url: `${SITE_URL}/${page.slug}`,
-      lastModified: new Date(DESTINATION_FAMILY_DATE[page.family] ?? FILE_DATE.arrondissements),
+      lastModified: new Date(skiTransfers[page.slug] ? skiUpdatedAt : DESTINATION_FAMILY_DATE[page.family] ?? FILE_DATE.arrondissements),
     }));
 
   /**
