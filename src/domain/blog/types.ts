@@ -1,7 +1,12 @@
 export type ArticleStatus = "a-venir" | "termine" | "permanent";
 
 export type ArticleBlock =
-  | { type: "paragraph"; text: string }
+  | {
+      type: "paragraph";
+      text: string;
+      /** Lien interne dans le corps : `anchor` doit figurer tel quel dans `text`. */
+      link?: { anchor: string; href: string };
+    }
   | { type: "heading"; text: string }
   | { type: "list"; items: string[] };
 

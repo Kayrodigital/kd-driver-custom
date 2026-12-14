@@ -22,8 +22,8 @@ import {
 import { buildMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata = buildMetadata({
-  title: "KDRIVE — Chauffeur privé à Lyon",
-  description: "Réservation de chauffeur privé premium à Lyon : transferts aéroport et gare, entreprise, mise à disposition.",
+  title: "Chauffeur privé à Lyon – VTC aéroport et gares | KDRIVE",
+  description: "Chauffeur privé VTC à Lyon : aéroport Saint-Exupéry, gares Part-Dieu et Perrache, entreprises. Suivi de vol ou de train, prix validé avant la course.",
   path: "/",
   languages: { fr: "/", en: "/en", "x-default": "/" },
 });

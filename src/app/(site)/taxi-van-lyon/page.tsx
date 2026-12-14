@@ -2,8 +2,8 @@ import { TaxiVanLyonPage } from "@/app/design-preview/taxi-pages-templates";
 import { buildMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata = buildMetadata({
-  title: "Taxi Van Lyon — VTC 7 places pour groupes | KDRIVE",
-  description: "Besoin d'un taxi van à Lyon ? KDRIVE met à votre disposition un van VTC avec chauffeur pour familles, groupes et bagages. Tarif confirmé avant la course.",
+  title: "Taxi van Lyon 7 places : VTC groupes et bagages | KDRIVE",
+  description: "Van Mercedes Classe V avec chauffeur à Lyon : jusqu'à 7 passagers et 7 valises. Aéroport, gares, mariages, séminaires. Prix confirmé avant la course.",
   path: "/taxi-van-lyon",
 });
 

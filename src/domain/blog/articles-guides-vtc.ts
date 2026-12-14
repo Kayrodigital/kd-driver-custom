@@ -4,8 +4,8 @@ export const blogArticlesGuidesVtc: BlogArticle[] = [
   {
     slug: "reservation-chauffeur-vtc-gare-lyon",
     categorySlug: "guides-vtc",
-    title: "VTC Lyon Part-Dieu : réserver un chauffeur | KDRIVE",
-    metaDescription: "Réservez un VTC à la gare de Lyon Part-Dieu. Préparez votre prise en charge, indiquez votre numéro de train et sachez quoi faire en cas de retard.",
+    title: "Arriver à Part-Dieu en train : où retrouver son chauffeur ?",
+    metaDescription: "Sortie Villette ou Vivier-Merle, retard de train, bagages : le guide pratique pour retrouver votre chauffeur à la gare Lyon Part-Dieu sans perdre de temps.",
     h1: "Réserver un VTC à la gare de Lyon Part-Dieu",
     excerpt: "Préparez votre prise en charge à Lyon Part-Dieu : rendez-vous, numéro de train, retard et réservation.",
     publishedAt: "2026-10-30",
@@ -27,6 +27,11 @@ export const blogArticlesGuidesVtc: BlogArticle[] = [
       {
         type: "paragraph",
         text: "Vérifiez sur votre billet que votre train s’arrête bien à Lyon Part-Dieu. Si une autre gare est indiquée, sélectionnez cette gare dans le formulaire.",
+      },
+      {
+        type: "paragraph",
+        text: "Pour connaître le service de prise en charge proposé sur place, consultez notre page VTC Lyon Part-Dieu.",
+        link: { anchor: "VTC Lyon Part-Dieu", href: "/vtc-lyon-part-dieu" },
       },
       { type: "heading", text: "Suivi du train et retard à l’arrivée" },
       {
