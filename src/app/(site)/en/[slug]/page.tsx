@@ -12,8 +12,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const page = englishServicePages.find((item) => item.slug === slug);
   if (!page) return {};
   return buildMetadata({
-    title: `${page.navLabel} in Lyon | KDRIVE`,
-    description: page.lead,
+    title: page.seoTitle ?? `${page.navLabel} in Lyon | KDRIVE`,
+    description: page.seoDescription ?? page.lead,
     path: `/en/${page.slug}`,
     locale: "en_GB",
     languages: { en: `/en/${page.slug}`, fr: page.frenchPath, "x-default": page.frenchPath },

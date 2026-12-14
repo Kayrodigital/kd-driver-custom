@@ -15,12 +15,18 @@ export type EnglishServicePageContent = {
   reassuranceTitle: string;
   reassuranceBody: string;
   relatedLinks: { href: string; label: string }[];
+  /** Balise <title> dédiée (sinon « navLabel in Lyon | KDRIVE »). */
+  seoTitle?: string;
+  /** Meta description dédiée (sinon le lead affiché). */
+  seoDescription?: string;
 };
 
 export const englishServicePages: EnglishServicePageContent[] = [
   {
     slug: "airport-transfer",
     frenchPath: "/transfert-aeroport",
+    seoTitle: "Lyon Airport Transfer & Private Driver | KDRIVE",
+    seoDescription: "Pre-book a private driver between Lyon Saint-Exupéry Airport, the city centre, Part-Dieu station or your hotel. Flight tracking, price confirmed upfront.",
     navLabel: "Airport transfers",
     eyebrow: "Lyon Airport transfer",
     title: "A smooth journey to or from Lyon Airport.",

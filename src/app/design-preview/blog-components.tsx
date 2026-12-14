@@ -10,6 +10,19 @@ import { KdAccordion } from "@/components/kd-accordion";
 
 export { ArticleCard, StatusPill, formatEventDateRange } from "./blog-cards";
 
+function renderParagraphText(block: { text: string; link?: { anchor: string; href: string } }) {
+  const position = block.link ? block.text.indexOf(block.link.anchor) : -1;
+  if (!block.link || position === -1) return block.text;
+  const end = position + block.link.anchor.length;
+  return (
+    <>
+      {block.text.slice(0, position)}
+      <Link href={block.link.href}>{block.link.anchor}</Link>
+      {block.text.slice(end)}
+    </>
+  );
+}
+
 function ArticleBody({ article }: { article: BlogArticle }) {
   const inlineCtaIndex = Math.min(2, article.body.length - 1);
 
@@ -38,7 +51,7 @@ function ArticleBody({ article }: { article: BlogArticle }) {
         }
         return (
           <div key={index}>
-            <p className="kd-body">{block.text}</p>
+            <p className="kd-body">{renderParagraphText(block)}</p>
             {index === inlineCtaIndex && <ArticleInlineCta />}
           </div>
         );
