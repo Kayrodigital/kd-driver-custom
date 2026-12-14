@@ -272,6 +272,7 @@ export const hubPages: HubPageContent[] = [
   },
   {
     slug: "transfert-stations-ski-depuis-lyon",
+    guide: { label: "Guide des transferts de Lyon vers les stations de ski", href: "/blog/transfert-lyon-stations-ski-vtc" },
     eyebrow: "Transferts ski",
     h1: "Transferts vers les stations de ski depuis Lyon",
     title: "Transfert stations de ski depuis Lyon | Chauffeur privé | KDRIVE",

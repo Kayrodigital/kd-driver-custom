@@ -30,6 +30,7 @@ export type HubPageContent = {
   faq: { q: string; a: string }[];
   editorialStatus: EditorialStatus;
   noIndex?: boolean;
+  guide?: { label: string; href: string };
 };
 
 /**
@@ -110,6 +111,9 @@ export function HubPageTemplate({ content, framed = true }: { content: HubPageCo
             <h2 className="kd-h2">Questions fréquentes</h2>
           </div>
           <KdAccordion items={content.faq} />
+          {content.guide && (
+            <p className="kd-body"><a href={content.guide.href}>{content.guide.label}</a></p>
+          )}
         </div>
       </section>
 

@@ -69,7 +69,7 @@ function ArticleBody({ article }: { article: BlogArticle }) {
                   <tbody>{block.rows.map(([heading, ...cells]) => (
                     <tr key={heading}>
                       <th scope="row">{heading}</th>
-                      {cells.map((cell, position) => <td key={position}>{cell}</td>)}
+                      {cells.map((cell, position) => <td key={position}>{typeof cell === "string" ? cell : renderInline(cell)}</td>)}
                     </tr>
                   ))}</tbody>
                 </table>

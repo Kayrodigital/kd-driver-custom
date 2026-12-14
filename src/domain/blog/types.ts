@@ -16,7 +16,7 @@ export type ArticleBlock =
   | { type: "heading"; text: string; level?: 2 | 3 }
   | { type: "richParagraph"; content: ArticleInline[] }
   | { type: "richList"; ordered?: boolean; items: ArticleInline[][] }
-  | { type: "table"; headers: string[]; rows: string[][] }
+  | { type: "table"; headers: string[]; rows: [string, ...(string | ArticleInline[])[]][] }
   | { type: "list"; items: string[] };
 
 export type BlogCategory = {
