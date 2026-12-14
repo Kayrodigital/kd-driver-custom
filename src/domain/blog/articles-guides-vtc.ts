@@ -1,6 +1,8 @@
+import { partDieuAirportArticle } from "./article-part-dieu-aeroport";
 import type { BlogArticle } from "./types";
 
 export const blogArticlesGuidesVtc: BlogArticle[] = [
+  partDieuAirportArticle,
   {
     slug: "reservation-chauffeur-vtc-gare-lyon",
     categorySlug: "guides-vtc",
