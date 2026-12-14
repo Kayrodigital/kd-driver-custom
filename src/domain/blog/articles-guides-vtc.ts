@@ -1,8 +1,10 @@
 import { partDieuAirportArticle } from "./article-part-dieu-aeroport";
 import { skiTransferArticle } from "./article-transfert-lyon-ski";
+import { taxiGroupArticle } from "./article-taxi-6-7-personnes";
 import type { BlogArticle } from "./types";
 
 export const blogArticlesGuidesVtc: BlogArticle[] = [
+  taxiGroupArticle,
   skiTransferArticle,
   partDieuAirportArticle,
   {
