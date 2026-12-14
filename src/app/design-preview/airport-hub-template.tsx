@@ -161,6 +161,7 @@ export function AirportHubPage({ framed = true }: { framed?: boolean } = {}) {
           </div>
           <ul className="kd-stack" style={{ marginTop: 16, listStyle: "none", padding: 0, display: "flex", flexWrap: "wrap", gap: 16 }}>
             <li><Link className="kd-card-link" href="/vtc-lyon-part-dieu">Aéroport → Gare Lyon Part-Dieu <span aria-hidden="true">→</span></Link></li>
+            <li><Link className="kd-card-link" href="/blog/gare-part-dieu-aeroport-saint-exupery">De Part-Dieu à Saint-Exupéry : comparer Rhônexpress, taxi et VTC <span aria-hidden="true">→</span></Link></li>
             <li><Link className="kd-card-link" href="/vtc-lyon-perrache">Aéroport → Gare Lyon Perrache <span aria-hidden="true">→</span></Link></li>
             <li><Link className="kd-card-link" href="/vtc-gare-lyon-saint-exupery-tgv">Gare Lyon Saint-Exupéry TGV (voyageurs en train) <span aria-hidden="true">→</span></Link></li>
             <li><Link className="kd-card-link" href="/vtc-bron">VTC Bron <span aria-hidden="true">→</span></Link></li>
