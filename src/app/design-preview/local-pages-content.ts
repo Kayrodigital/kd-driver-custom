@@ -95,6 +95,7 @@ const localPagesBase: LocalPageContent[] = [
     pillarLinks: [
       { href: "/transfert-gare", label: "Transfert gare" },
       { href: "/transfert-aeroport", label: "Transfert aéroport" },
+      { href: "/blog/gare-part-dieu-aeroport-saint-exupery", label: "Gare Part-Dieu → aéroport Saint-Exupéry : le comparatif des transports" },
       { href: "/vehicules", label: "Nos véhicules" },
       { href: "/tarifs", label: "Votre prix avant de confirmer" },
       { href: "/reserver", label: "Réserver un trajet" },
