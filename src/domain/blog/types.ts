@@ -1,5 +1,11 @@
 export type ArticleStatus = "a-venir" | "termine" | "permanent";
 
+export type ArticleInline =
+  | string
+  | { type: "strong"; text: string }
+  | { type: "link"; text: string; href: string }
+  | { type: "break" };
+
 export type ArticleBlock =
   | {
       type: "paragraph";
@@ -7,7 +13,10 @@ export type ArticleBlock =
       /** Lien interne dans le corps : `anchor` doit figurer tel quel dans `text`. */
       link?: { anchor: string; href: string };
     }
-  | { type: "heading"; text: string }
+  | { type: "heading"; text: string; level?: 2 | 3 }
+  | { type: "richParagraph"; content: ArticleInline[] }
+  | { type: "richList"; ordered?: boolean; items: ArticleInline[][] }
+  | { type: "table"; headers: string[]; rows: string[][] }
   | { type: "list"; items: string[] };
 
 export type BlogCategory = {
@@ -45,6 +54,8 @@ export type BlogArticle = {
   faq?: { q: string; a: string }[];
   /** Affiche un bouton de réservation dans le hero et en fin d’article. */
   bookingCtas?: boolean;
+  inlineBookingCta?: boolean;
+  schemaType?: "Article" | "BlogPosting";
   /** Liens internes vers les pages commerciales pertinentes (maillage). */
   internalLinks: { href: string; label: string }[];
   /** Masque l'article des listes publiques sans supprimer sa page ni son indexation SEO. */

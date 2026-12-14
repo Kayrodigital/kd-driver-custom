@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { HeroSearchForm } from "@/components/booking/kd/wizard/hero-search-form";
 import { BookingRequestCta } from "@/components/booking/kd/booking-request-cta";
-import type { BlogArticle } from "@/domain/blog/types";
+import type { ArticleInline, BlogArticle } from "@/domain/blog/types";
+import { SITE_URL } from "@/lib/seo/site";
 import { Breadcrumb } from "./breadcrumb";
 import { SceneImage } from "./scene-image";
 import { SiteNav, FooterSection } from "./sections";
@@ -23,35 +24,65 @@ function renderParagraphText(block: { text: string; link?: { anchor: string; hre
   );
 }
 
+function renderInline(content: ArticleInline[]) {
+  return content.map((item, index) => {
+    if (typeof item === "string") return item;
+    if (item.type === "strong") return <strong key={index}>{item.text}</strong>;
+    if (item.type === "link") return <Link key={index} href={item.href}>{item.text}</Link>;
+    return <br key={index} />;
+  });
+}
+
 function ArticleBody({ article }: { article: BlogArticle }) {
-  const inlineCtaIndex = Math.min(2, article.body.length - 1);
+  const inlineCtaIndex = article.inlineBookingCta === false ? -1 : Math.min(2, article.body.length - 1);
 
   return (
     <div className="kd-blog-body">
       {article.body.map((block, index) => {
-        if (block.type === "heading") {
-          return (
-            <div key={index}>
-              <h2 id={`section-${index}`} className="kd-h4">{block.text}</h2>
-              {index === inlineCtaIndex && <ArticleInlineCta />}
-            </div>
-          );
-        }
-        if (block.type === "list") {
-          return (
-            <div key={index}>
-              <ul className="kd-body kd-blog-list">
-                {block.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              {index === inlineCtaIndex && <ArticleInlineCta />}
-            </div>
-          );
+        let content;
+        switch (block.type) {
+          case "heading": {
+            const Heading = block.level === 3 ? "h3" : "h2";
+            content = <Heading id={`section-${index}`} className="kd-h4">{block.text}</Heading>;
+            break;
+          }
+          case "list":
+            content = <ul className="kd-body kd-blog-list">{block.items.map((item) => <li key={item}>{item}</li>)}</ul>;
+            break;
+          case "richList": {
+            const List = block.ordered ? "ol" : "ul";
+            content = (
+              <List className={`kd-body kd-blog-list${block.ordered ? " kd-blog-list--ordered" : ""}`}>
+                {block.items.map((item, position) => <li key={position}>{renderInline(item)}</li>)}
+              </List>
+            );
+            break;
+          }
+          case "richParagraph":
+            content = <p className="kd-body">{renderInline(block.content)}</p>;
+            break;
+          case "table":
+            content = (
+              <div className="kd-blog-table-scroll" role="region" aria-label="Tableau comparatif" tabIndex={0}>
+                <table className="kd-blog-table">
+                  <thead><tr>{block.headers.map((header) => <th key={header} scope="col">{header}</th>)}</tr></thead>
+                  <tbody>{block.rows.map(([heading, ...cells]) => (
+                    <tr key={heading}>
+                      <th scope="row">{heading}</th>
+                      {cells.map((cell, position) => <td key={position}>{cell}</td>)}
+                    </tr>
+                  ))}</tbody>
+                </table>
+              </div>
+            );
+            break;
+          case "paragraph":
+            content = <p className="kd-body">{renderParagraphText(block)}</p>;
+            break;
         }
         return (
           <div key={index}>
-            <p className="kd-body">{renderParagraphText(block)}</p>
+            {content}
             {index === inlineCtaIndex && <ArticleInlineCta />}
           </div>
         );
@@ -83,11 +114,16 @@ export function BlogArticleTemplate({ article, categoryLabel }: { article: BlogA
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
+    "@type": article.schemaType ?? "BlogPosting",
     headline: article.h1,
     description: article.metaDescription,
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
+    ...(article.schemaType === "Article" ? {
+      mainEntityOfPage: `${SITE_URL}/blog/${article.slug}`,
+      image: new URL(article.heroImage, SITE_URL).href,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    } : {}),
     ...(article.eventStartDate
       ? {
           about: {
@@ -206,23 +242,25 @@ export function BlogArticleTemplate({ article, categoryLabel }: { article: BlogA
         </section>
       )}
 
-      <section className="kd-section kd-on-white">
-        <div className="kd-container" style={{ maxWidth: 720 }}>
-          <div className="kd-section-head">
-            <p className="kd-eyebrow">Poursuivre</p>
-            <h2 className="kd-h2">Organiser votre trajet</h2>
+      {article.internalLinks.length > 0 && (
+        <section className="kd-section kd-on-white">
+          <div className="kd-container" style={{ maxWidth: 720 }}>
+            <div className="kd-section-head">
+              <p className="kd-eyebrow">Poursuivre</p>
+              <h2 className="kd-h2">Organiser votre trajet</h2>
+            </div>
+            <ul className="kd-stack" style={{ marginTop: 8, listStyle: "none", padding: 0, display: "flex", flexWrap: "wrap", gap: 16 }}>
+              {article.internalLinks.map((link) => (
+                <li key={link.href}>
+                  <Link className="kd-card-link" href={link.href}>
+                    {link.label} <span aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="kd-stack" style={{ marginTop: 8, listStyle: "none", padding: 0, display: "flex", flexWrap: "wrap", gap: 16 }}>
-            {article.internalLinks.map((link) => (
-              <li key={link.href}>
-                <Link className="kd-card-link" href={link.href}>
-                  {link.label} <span aria-hidden="true">→</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section id="reserver" className="kd-section kd-on-cream">
         <div className="kd-container kd-cta">

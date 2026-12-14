@@ -974,6 +974,12 @@ a.kd-card:hover .kd-card-link span { transform: translateX(3px); }
 .kd-blog-body .kd-body { margin: 0; font-size: 1.04rem; line-height: 1.78; }
 .kd-blog-list { padding-left: 1.2em; list-style: disc; display: grid; gap: 10px; }
 .kd-blog-list li::marker { color: var(--kd-gold-ink); }
+.kd-blog-list--ordered { list-style: decimal; }
+.kd-blog-body > div { min-width: 0; }
+.kd-blog-table-scroll { overflow-x: auto; }
+.kd-blog-table { width: 100%; min-width: 33rem; border-collapse: collapse; }
+.kd-blog-table :is(th, td) { padding: 12px; border-bottom: 1px solid var(--kd-line); text-align: left; vertical-align: top; }
+.kd-blog-table thead th { background: var(--kd-cream); }
 
 .kd-blog-inline-cta {
   margin: 38px 0 20px;
