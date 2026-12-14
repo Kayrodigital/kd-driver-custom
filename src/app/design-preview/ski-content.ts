@@ -31,6 +31,11 @@ const skiPillarLinks: LocalPageContent["pillarLinks"] = [
   { href: "/reserver", label: "Réserver un trajet" },
 ];
 
+const skiGuideLink = {
+  href: "/blog/transfert-lyon-stations-ski-vtc",
+  label: "Guide des transferts de Lyon vers les stations de ski",
+};
+
 export const skiPages: LocalPageContent[] = [
   {
     slug: "transfert-lyon-courchevel",
@@ -71,7 +76,7 @@ export const skiPages: LocalPageContent[] = [
       { href: "/transfert-lyon-les-menuires", label: "Lyon – Les Menuires" },
     ],
     pillarLinksTitle: "Poursuivre votre réservation",
-    pillarLinks: skiPillarLinks,
+    pillarLinks: [...skiPillarLinks, skiGuideLink],
     sources: ["Courchevel / Saint-Bon-Tarentaise / Les 3 Vallées vérifié par recherche web le 2026-09-10."],
   },
   {
@@ -354,7 +359,7 @@ export const skiPages: LocalPageContent[] = [
       { href: "/transfert-lyon-les-arcs", label: "Lyon – Les Arcs" },
     ],
     pillarLinksTitle: "Poursuivre votre réservation",
-    pillarLinks: skiPillarLinks,
+    pillarLinks: [...skiPillarLinks, skiGuideLink],
     sources: ["Val d'Isère / domaine Espace Killy (avec Tignes) : vérifié par recherche web le 2026-09-10."],
   },
   {
