@@ -102,6 +102,11 @@ export function VehiclesPage({
                 <small>{vehicle.examples.join(" · ")}</small>
               </div>
               <p className="kd-body">{vehicle.body}</p>
+              {vehicle.slug === "van" && (
+                <Link className="kd-card-link" href="/blog/taxi-6-7-personnes-lyon">
+                  Réserver un van à Lyon pour 6 ou 7 personnes <span aria-hidden="true">→</span>
+                </Link>
+              )}
               <BookingRequestCta />
             </div>
           ))}

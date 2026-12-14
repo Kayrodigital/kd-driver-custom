@@ -345,7 +345,22 @@ export function TaxiGareLyonPage() {
 
 const vanEntry = vehicleCatalog.find((v) => v.slug === "van")!;
 
+const groupVanGuide = {
+  href: "/blog/taxi-6-7-personnes-lyon",
+  label: "Lire le guide pour réserver un van à Lyon",
+};
+
 const taxiVanFaq: KdAccordionItem[] = [
+  {
+    q: "Taxi pour 6 personnes à Lyon ?",
+    a: `Pour six personnes, réservez un van VTC avec chauffeur. Il peut accueillir jusqu'à ${vanEntry.passengers} passagers en plus du chauffeur et jusqu'à ${vanEntry.luggage} valises.`,
+    link: groupVanGuide,
+  },
+  {
+    q: "Taxi minibus à Lyon ?",
+    a: `Vous cherchez un véhicule pour un groupe ? Le van VTC KDRIVE se réserve à l'avance pour un maximum de ${vanEntry.passengers} passagers en plus du chauffeur et jusqu'à ${vanEntry.luggage} valises. Indiquez le nombre de voyageurs et de bagages lors de la réservation.`,
+    link: groupVanGuide,
+  },
   { q: "Combien de personnes peut transporter votre van ?", a: `Jusqu'à ${vanEntry.passengers} passagers, plus le chauffeur.` },
   { q: "Puis-je réserver plusieurs vans pour un événement ?", a: "Contactez-nous avec la date et le nombre de personnes : nous vous indiquons la disponibilité." },
   { q: "Le van coûte-t-il plus cher qu'une berline ?", a: "Le prix dépend du trajet et du véhicule choisi. Vous le validez avant de confirmer." },
