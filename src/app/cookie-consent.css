@@ -1,54 +1,92 @@
 /* Habillage isolé de tarteaucitron.js — la bibliothèque reste auto-hébergée. */
+/*
+ * Bandeau fin : une ligne sur ordinateur, deux sur téléphone. Sous 900px, il se
+ * pose au-dessus de la barre « Appeler / Réserver », sans la recouvrir.
+ * « Tout refuser » et « Tout accepter » gardent la même apparence : refuser doit
+ * rester aussi simple qu'accepter.
+ */
+:root { --kd-consent-offset: 0px; --kd-consent-space: 68px; }
+
 #tarteaucitronRoot #tarteaucitronAlertBig {
-  width: min(920px, calc(100% - 32px)) !important;
-  left: 50% !important;
-  right: auto !important;
-  bottom: 16px !important;
-  padding: 18px 20px !important;
-  transform: translateX(-50%) !important;
-  border: 1px solid rgba(176, 141, 79, 0.48) !important;
-  border-radius: 18px !important;
+  position: fixed !important;
+  inset: auto 0 var(--kd-consent-offset) 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 10px 24px !important;
+  box-sizing: border-box !important;
+  transform: none !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(176, 141, 79, 0.48) !important;
+  border-radius: 0 !important;
   background: #11100e !important;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28) !important;
+  box-shadow: none !important;
   color: #f7f1e7 !important;
   font-family: Arial, Helvetica, sans-serif !important;
 }
 
+#tarteaucitronRoot #tarteaucitronAlertBig[style*="display: block"] {
+  display: grid !important;
+  grid-template-columns: auto auto 1fr auto auto auto !important;
+  grid-template-areas: "text privacy . custom deny allow" !important;
+  align-items: center !important;
+  gap: 8px 12px !important;
+}
+
+/* Le bas de page reste lisible tant que le choix n'est pas fait. */
+body:has(#tarteaucitronAlertBig[style*="display: block"]) { padding-bottom: var(--kd-consent-space); }
+
 #tarteaucitronRoot #tarteaucitronDisclaimerAlert {
+  grid-area: text;
   display: block !important;
   width: auto !important;
-  margin: 0 0 14px !important;
+  margin: 0 !important;
+  padding: 0 !important;
   color: #ddd4c6 !important;
-  font-size: 14px !important;
-  line-height: 1.55 !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
   text-align: left !important;
 }
 
 #tarteaucitronRoot #tarteaucitronAlertBig button {
-  min-height: 42px !important;
-  margin: 4px !important;
-  padding: 9px 16px !important;
+  width: auto !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 8px 18px !important;
+  box-sizing: border-box !important;
+  border: 1px solid #b08d4f !important;
   border-radius: 999px !important;
-  font-size: 13px !important;
-  font-weight: 700 !important;
-}
-
-#tarteaucitronRoot #tarteaucitronPersonalize2,
-#tarteaucitronRoot #tarteaucitronAllAllowed {
-  background: #b08d4f !important;
-  color: #11100e !important;
-}
-
-#tarteaucitronRoot #tarteaucitronAllDenied2,
-#tarteaucitronRoot #tarteaucitronCloseAlert {
-  border: 1px solid rgba(247, 241, 231, 0.35) !important;
   background: transparent !important;
   color: #f7f1e7 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
 }
 
-#tarteaucitronRoot #tarteaucitronPrivacyUrl {
+#tarteaucitronRoot #tarteaucitronAlertBig button:hover { background: rgba(176, 141, 79, 0.22) !important; }
+#tarteaucitronRoot #tarteaucitronAlertBig button:focus-visible { outline: 2px solid #f7f1e7 !important; outline-offset: 2px !important; }
+#tarteaucitronRoot #tarteaucitronAlertBig .tarteaucitronCheck,
+#tarteaucitronRoot #tarteaucitronAlertBig .tarteaucitronCross { display: none !important; }
+
+#tarteaucitronRoot #tarteaucitronPersonalize2 { grid-area: allow; }
+#tarteaucitronRoot #tarteaucitronAllDenied2 { grid-area: deny; }
+#tarteaucitronRoot #tarteaucitronAlertBig #tarteaucitronCloseAlert { grid-area: custom; }
+#tarteaucitronRoot #tarteaucitronAlertBig #tarteaucitronPrivacyUrl { grid-area: privacy; }
+
+#tarteaucitronRoot #tarteaucitronAlertBig #tarteaucitronCloseAlert,
+#tarteaucitronRoot #tarteaucitronAlertBig #tarteaucitronPrivacyUrl {
+  display: block !important;
+  margin: 0 !important;
+  padding: 8px 4px !important;
+  border-color: transparent !important;
+  line-height: 1.2 !important;
   color: #d1ae6a !important;
-  font-size: 12px !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
 }
 
 #tarteaucitronRoot #tarteaucitron {
@@ -63,29 +101,26 @@
 #tarteaucitronRoot .tarteaucitronAllow { background: #557a61 !important; }
 #tarteaucitronRoot .tarteaucitronDeny { background: #765656 !important; }
 
-@media (max-width: 600px) {
-  #tarteaucitronRoot #tarteaucitronAlertBig {
-    width: calc(100% - 20px) !important;
-    bottom: 10px !important;
-    padding: 14px !important;
-    border-radius: 14px !important;
+@media (max-width: 900px) {
+  /* 76px = hauteur de .kd-mobile-action-bar, absente des pages de réservation. */
+  :root { --kd-consent-space: 120px; }
+  body:has(.kd-mobile-action-bar) { --kd-consent-offset: calc(76px + env(safe-area-inset-bottom)); }
+  body:not(:has(.kd-mobile-action-bar)) #tarteaucitronRoot #tarteaucitronAlertBig { padding-bottom: calc(10px + env(safe-area-inset-bottom)) !important; }
+}
+
+@media (max-width: 760px) {
+  :root { --kd-consent-space: 168px; }
+
+  #tarteaucitronRoot #tarteaucitronAlertBig { padding: 8px 12px 10px !important; }
+
+  #tarteaucitronRoot #tarteaucitronAlertBig[style*="display: block"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-areas: "text text privacy" "custom deny allow" !important;
+    gap: 4px 8px !important;
   }
 
-  #tarteaucitronRoot #tarteaucitronDisclaimerAlert {
-    margin-bottom: 10px !important;
-    font-size: 12px !important;
-    line-height: 1.45 !important;
-  }
-
-  #tarteaucitronRoot #tarteaucitronAlertBig button {
-    width: calc(50% - 8px) !important;
-    min-height: 40px !important;
-    margin: 4px !important;
-    padding: 7px 9px !important;
-    font-size: 11px !important;
-  }
-
-  #tarteaucitronRoot #tarteaucitronPersonalize2 {
-    width: calc(100% - 8px) !important;
-  }
+  #tarteaucitronRoot #tarteaucitronDisclaimerAlert { font-size: 12px !important; }
+  #tarteaucitronRoot #tarteaucitronAlertBig button { padding: 8px 4px !important; font-size: 12px !important; }
+  #tarteaucitronRoot #tarteaucitronAlertBig #tarteaucitronCloseAlert,
+  #tarteaucitronRoot #tarteaucitronAlertBig #tarteaucitronPrivacyUrl { font-size: 12px !important; }
 }
