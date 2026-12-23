@@ -175,10 +175,15 @@ export function CookieConsent() {
           var kdriveCookieEnglish = location.pathname.indexOf('/en') === 0;
           window.tarteaucitronForceLanguage = kdriveCookieEnglish ? 'en' : 'fr';
           window.tarteaucitronCustomText = kdriveCookieEnglish ? {
-            alertBigPrivacy: "With your permission, KDRIVE uses audience measurement, advertising and mapping services. You can accept, refuse or customize your choice.",
+            alertBigPrivacy: "Audience measurement, advertising and Google Maps: only with your consent.",
+            acceptAll: "Accept all",
+            denyAll: "Refuse all",
+            personalize: "Customize",
+            privacyUrl: "Privacy",
             mandatoryText: "The preference cookie only stores your consent choices."
           } : {
-            alertBigPrivacy: "KDRIVE utilise, avec votre accord, des services de mesure, de publicité et de cartographie. Vous pouvez accepter, refuser ou personnaliser votre choix.",
+            alertBigPrivacy: "Mesure d’audience, publicité et Google Maps : seulement avec votre accord.",
+            privacyUrl: "Confidentialité",
             mandatoryText: "Le cookie de préférence mémorise uniquement votre choix de consentement."
           };
         `}
