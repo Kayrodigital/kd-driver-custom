@@ -22,7 +22,7 @@ import {
 import { buildMetadata } from "@/lib/seo/page-metadata";
 
 export const metadata = buildMetadata({
-  title: "Chauffeur privé à Lyon – VTC aéroport et gares | KDRIVE",
+  title: "VTC Lyon – Chauffeur privé aéroport et gares | KDRIVE",
   description: "Chauffeur privé VTC à Lyon : aéroport Saint-Exupéry, gares Part-Dieu et Perrache, entreprises. Suivi de vol ou de train, prix validé avant la course.",
   path: "/",
   languages: { fr: "/", en: "/en", "x-default": "/" },
@@ -38,7 +38,7 @@ export default function HomePage() {
         <div className="kd-container kd-hero-inner">
           <div className="kd-hero-copy">
             <p className="kd-eyebrow">Chauffeur privé · Lyon</p>
-            <h1 className="kd-h1">Votre chauffeur privé pour Lyon, sans compromis.</h1>
+            <h1 className="kd-h1">VTC à Lyon : votre chauffeur privé, sans compromis.</h1>
             <p className="kd-lead">Aéroport, gares, rendez-vous professionnels, salons : réservez en quelques instants, KDRIVE confirme la disponibilité et le tarif.</p>
           </div>
           <div className="kd-hero-form-card">

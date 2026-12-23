@@ -26,7 +26,7 @@ const faqItems = [
   },
   {
     q: "Que se passe-t-il en cas de changement d'horaire ou de retard ?",
-    a: "Contactez KDRIVE dès que possible par téléphone : aucun suivi automatique des vols n'est en place, l'ajustement de la prise en charge se fait par échange direct.",
+    a: "Grâce à votre numéro de vol, KDRIVE suit l'horaire d'arrivée et adapte la prise en charge en cas de retard. Si votre vol est annulé ou remplacé, prévenez-nous par téléphone dès que possible.",
   },
   {
     q: "Comment sont pris en compte les bagages ?",
@@ -97,9 +97,9 @@ export function AirportHubPage({ framed = true }: { framed?: boolean } = {}) {
             informations permettent à KDRIVE de mieux préparer votre prise en charge.
           </p>
           <p className="kd-body">
-            Aucun suivi automatique des vols n&apos;est en place et aucune durée d&apos;attente gratuite n&apos;est
-            garantie à l&apos;avance. En cas de changement d&apos;horaire ou de retard, contactez KDRIVE dès que
-            possible par téléphone : la prise en charge est alors ajustée par échange direct avec l&apos;équipe.
+            KDRIVE suit l&apos;horaire de votre vol et adapte l&apos;heure de prise en charge en cas de retard. Aucune
+            durée d&apos;attente gratuite n&apos;est garantie à l&apos;avance. Si votre vol est annulé ou si vous changez
+            de vol, contactez l&apos;équipe par téléphone dès que possible.
           </p>
         </div>
       </section>

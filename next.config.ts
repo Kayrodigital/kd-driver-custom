@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
         destination: "https://www.kdrive-vtc-lyon.fr/:path*",
         permanent: true,
       },
+      // Anciennes URL (ancien site) encore demandées : 404 relevées en décembre 2026.
+      { source: "/services", destination: "/", permanent: true },
+      { source: "/conditions-de-reservation", destination: "/faq", permanent: true },
+      { source: "/mise-a-disposition-evenements", destination: "/mise-a-disposition", permanent: true },
     ];
   },
 };

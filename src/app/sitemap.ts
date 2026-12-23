@@ -22,7 +22,7 @@ import { isIndexable } from "@/lib/seo/editorial-status";
  */
 const FILE_DATE = {
   /** src/app/(site)/*: pages statiques sans registre dédié. */
-  home: "2026-09-25",
+  home: "2026-12-23",
   aPropos: "2026-08-02",
   chauffeurEntreprise: "2026-08-02",
   sirha: "2026-10-06",
@@ -31,21 +31,21 @@ const FILE_DATE = {
   longuesDistances: "2026-08-02",
   miseADisposition: "2026-08-02",
   tarifs: "2026-08-11",
-  transfertAeroport: "2026-09-09",
-  transfertGare: "2026-09-09",
+  transfertAeroport: "2026-12-23",
+  transfertGare: "2026-12-23",
   vehicules: "2026-08-11",
   politiqueConfidentialite: "2026-08-07",
   mentionsLegales: "2026-10-14",
   /** Registres de contenu (date du fichier source dans son ensemble). */
   arrondissements: "2026-09-23",
   communes: "2026-10-12",
-  localPages: "2026-09-23",
+  localPages: "2026-12-23",
   hubPages: "2026-09-10",
   venues: "2026-09-10",
   skiStations: "2026-09-10",
   longueDistance: "2026-09-10",
   englishPages: "2026-10-05",
-  taxiPages: "2026-10-05",
+  taxiPages: "2026-12-23",
 } as const;
 
 const DESTINATION_FAMILY_DATE: Record<string, string> = {
