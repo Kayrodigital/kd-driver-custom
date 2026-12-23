@@ -15,7 +15,7 @@ export const blogArticlesGuidesVtc: BlogArticle[] = [
     h1: "Réserver un VTC à la gare de Lyon Part-Dieu",
     excerpt: "Préparez votre prise en charge à Lyon Part-Dieu : rendez-vous, numéro de train, retard et réservation.",
     publishedAt: "2026-10-30",
-    updatedAt: "2026-12-01",
+    updatedAt: "2026-12-23",
     status: "permanent",
     heroImage: "/images/blog/guides/chauffeur-vtc-gare-lyon.webp",
     heroImageAlt: "Chauffeur VTC KDRIVE accueillant une voyageuse devant une gare avec ses bagages",
@@ -42,7 +42,7 @@ export const blogArticlesGuidesVtc: BlogArticle[] = [
       { type: "heading", text: "Suivi du train et retard à l’arrivée" },
       {
         type: "paragraph",
-        text: "Renseignez le numéro du train et son heure d’arrivée prévue. Le numéro identifie votre train, mais KDRIVE ne suit pas automatiquement les horaires ferroviaires. Si votre train est retardé, annulé ou remplacé, contactez l’équipe et transmettez le nouvel horaire connu pour vérifier comment adapter la prise en charge.",
+        text: "Renseignez le numéro du train et son heure d’arrivée prévue. KDRIVE suit l’horaire de votre train et adapte la prise en charge en cas de retard. Si votre train est annulé ou remplacé, contactez l’équipe et transmettez le numéro du nouveau train.",
       },
       { type: "heading", text: "Comment réserver un VTC à Lyon Part-Dieu ?" },
       {
@@ -72,7 +72,7 @@ export const blogArticlesGuidesVtc: BlogArticle[] = [
       },
       {
         q: "Mon train a du retard. Qui dois-je prévenir ?",
-        a: "Prévenez KDRIVE dès que vous connaissez le nouvel horaire. Communiquez votre numéro de train et l’heure d’arrivée mise à jour pour vérifier comment adapter le rendez-vous.",
+        a: "Si vous avez donné votre numéro de train, KDRIVE suit son horaire et adapte le rendez-vous. Prévenez-nous par téléphone si vous prenez un autre train.",
       },
       {
         q: "Puis-je réserver un VTC pour aller prendre mon train à Part-Dieu ?",

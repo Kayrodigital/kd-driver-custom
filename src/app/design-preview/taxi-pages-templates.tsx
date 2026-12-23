@@ -254,7 +254,7 @@ export function TaxiLyonPage() {
 // ---------------------------------------------------------------------------
 
 const taxiAeroportFaq: KdAccordionItem[] = [
-  { q: "Que se passe-t-il si mon vol est en retard ?", a: "Indiquez votre numéro de vol et votre heure d'arrivée prévue à la réservation. En cas de changement d'horaire, contactez KDRIVE dès que possible par téléphone pour ajuster la prise en charge." },
+  { q: "Que se passe-t-il si mon vol est en retard ?", a: "Indiquez votre numéro de vol à la réservation : nous suivons son horaire et ajustons la prise en charge en cas de retard. Si vous changez de vol, prévenez-nous par téléphone." },
   { q: "Où retrouver mon chauffeur ?", a: "Dans le hall des arrivées de votre terminal, ou au point de rendez-vous confirmé avec vous selon les zones d'accès autorisées le jour de votre trajet." },
   { q: "Combien de bagages puis-je emporter ?", a: "Précisez-le à la réservation : nous choisissons le véhicule adapté. Au-delà de 3 grosses valises, le van est recommandé." },
   { q: "Puis-je réserver pour quelqu'un d'autre ?", a: "Oui. Indiquez le nom et le téléphone du passager : il reçoit les informations du chauffeur." },
@@ -275,7 +275,7 @@ export function TaxiAeroportLyonPage() {
 
       <NumberedCards eyebrow="Aller & retour" title="Lyon ↔ Saint-Exupéry dans les deux sens" items={[
         { title: "Aller à l'aéroport", text: "Nous vous récupérons à votre domicile, hôtel ou bureau et vous déposons devant votre terminal. Comptez en moyenne 30 à 45 minutes depuis le centre de Lyon selon l'heure et la circulation." },
-        { title: "Retour de l'aéroport", text: "Indiquez votre numéro de vol à la réservation. En cas de retard, contactez-nous dès que possible par téléphone pour ajuster la prise en charge." },
+        { title: "Retour de l'aéroport", text: "Indiquez votre numéro de vol à la réservation : KDRIVE suit l'horaire et votre chauffeur s'adapte en cas de retard." },
       ]} />
 
       <FeatureSplit eyebrow="Porte à porte" title="Une alternative au Rhônexpress et au taxi" image="/images/airport-transfer.jpg">
@@ -300,7 +300,7 @@ export function TaxiAeroportLyonPage() {
 
 const taxiGareFaq: KdAccordionItem[] = [
   { q: "Où mon chauffeur m'attend-il à la Part-Dieu ?", a: "Au point confirmé avec vous à la réservation. Le chauffeur reste joignable à l'arrivée de votre train." },
-  { q: "Mon train a du retard, que se passe-t-il ?", a: "Indiquez votre numéro de train à la réservation et contactez-nous en cas de retard : nous ajustons la prise en charge." },
+  { q: "Mon train a du retard, que se passe-t-il ?", a: "Indiquez votre numéro de train à la réservation : nous suivons son horaire et ajustons la prise en charge en cas de retard." },
   { q: "Puis-je réserver pour un collaborateur ou un client ?", a: "Oui, indiquez simplement le nom et le téléphone du passager. La facture est établie au nom de votre entreprise si besoin." },
   { q: "Combien coûte un VTC entre Part-Dieu et l'aéroport ?", a: "Le tarif est communiqué par téléphone avant confirmation, bagages inclus." },
 ];

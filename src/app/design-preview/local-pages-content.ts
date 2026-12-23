@@ -70,7 +70,7 @@ const localPagesBase: LocalPageContent[] = [
     presentationTitle: "Un transfert préparé autour de votre horaire de train",
     presentationBody: [
       "Premier pôle multimodal de la région lyonnaise, la gare de Lyon Part-Dieu concentre TGV, TER, métro, tramway et Rhônexpress vers l'aéroport. KDRIVE y organise des prises en charge pour les voyageurs, avec ou sans bagages, sur la base de l'horaire indiqué lors de la réservation.",
-      "Aucune correspondance n'est suivie automatiquement en temps réel : en cas de changement d'horaire, contactez KDRIVE dès que possible afin d'ajuster la prise en charge.",
+      "Indiquez votre numéro de train à la réservation : KDRIVE suit son horaire et adapte la prise en charge en cas de retard. Si vous changez de train, prévenez-nous par téléphone.",
     ],
     practicalInfoTitle: "Repères pour votre venue à Part-Dieu",
     practicalInfoItems: [
@@ -87,7 +87,7 @@ const localPagesBase: LocalPageContent[] = [
     extraTitle: "Voyageurs et bagages",
     extraBody: "Indiquez le nombre de passagers et de bagages lors de votre demande : KDRIVE confirme la catégorie de véhicule la plus adaptée (Essentiel ou Premium pour les groupes réduits ; Van pour davantage de bagages ou de passagers).",
     faq: [
-      { q: "KDRIVE suit-il mon train en temps réel ?", a: "Non, aucun suivi automatique des correspondances n'est en place actuellement ; en cas de retard, contactez KDRIVE pour ajuster l'heure de prise en charge." },
+      { q: "KDRIVE suit-il l'horaire de mon train ?", a: "Oui. Donnez-nous votre numéro de train à la réservation : nous suivons son horaire et votre chauffeur s'adapte en cas de retard." },
       { q: "Où se fait la prise en charge à la gare Part-Dieu ?", a: "Le point de prise en charge précis est confirmé avec vous au moment de la réservation, selon les zones d'accès autorisées de la gare (côté Vivier-Merle ou côté Villette)." },
       { q: "Puis-je réserver un Van pour plusieurs bagages ?", a: "Oui, la catégorie Van est calculée comme les autres catégories. KDRIVE vous contacte par téléphone après votre demande pour confirmer le tarif et la disponibilité." },
     ],
@@ -120,7 +120,7 @@ const localPagesBase: LocalPageContent[] = [
     presentationTitle: "Un transfert au cœur de la Presqu'île",
     presentationBody: [
       "La gare de Lyon Perrache se trouve à la pointe de la Presqu'île, entre Saône et Rhône, à quelques minutes de la Confluence et du centre-ville. KDRIVE y organise des prises en charge pour les voyageurs, avec ou sans bagages, sur la base de l'horaire indiqué lors de la réservation.",
-      "Aucune correspondance n'est suivie automatiquement en temps réel : en cas de changement d'horaire, contactez KDRIVE dès que possible afin d'ajuster la prise en charge.",
+      "Votre numéro de train nous permet de suivre son arrivée à Perrache et de décaler la prise en charge s'il a du retard. En cas de changement de train, appelez-nous dès que possible.",
     ],
     practicalInfoTitle: "Repères pour votre venue à Perrache",
     practicalInfoItems: [
@@ -137,7 +137,7 @@ const localPagesBase: LocalPageContent[] = [
     extraTitle: "Un point de départ pour vos correspondances longue distance",
     extraBody: "Si votre trajet se poursuit en car (FlixBus, BlaBlaBus, Itabus), sachez que la gare routière de ces compagnies a quitté Perrache pour Gerland début 2026 : précisez votre point de départ ou d'arrivée exact lors de votre demande, KDRIVE organise la prise en charge en conséquence.",
     faq: [
-      { q: "KDRIVE suit-il mon train en temps réel ?", a: "Non, aucun suivi automatique des correspondances n'est en place actuellement ; en cas de retard, contactez KDRIVE pour ajuster l'heure de prise en charge." },
+      { q: "KDRIVE suit-il l'horaire de mon train ?", a: "Oui. À partir de votre numéro de train, notre équipe suit l'horaire d'arrivée à Perrache et ajuste la prise en charge si besoin." },
       { q: "Où se fait la prise en charge à la gare Perrache ?", a: "Le point de prise en charge précis est confirmé avec vous au moment de la réservation, selon les zones d'accès autorisées (parvis, place Carnot ou centre d'échanges)." },
       { q: "Puis-je réserver un VTC pour un départ en car FlixBus ou BlaBlaBus ?", a: "Oui, mais la gare routière de ces compagnies n'est plus à Perrache depuis janvier 2026 : elle se trouve désormais à Gerland. Indiquez l'adresse exacte lors de votre demande." },
     ],
@@ -216,11 +216,11 @@ const localPagesBase: LocalPageContent[] = [
     presentationTitle: "Une gare ferroviaire à part entière, distincte des terminaux",
     presentationBody: [
       "La gare de Lyon-Saint-Exupéry TGV accueille des trains TGV et Ouigo, dans un bâtiment distinct des terminaux aéroportuaires, relié à eux par une passerelle piétonne. KDRIVE y organise des prises en charge pour les voyageurs, avec ou sans bagages, sur la base de l'horaire indiqué lors de la réservation.",
-      "Aucune correspondance n'est suivie automatiquement en temps réel : en cas de changement d'horaire, contactez KDRIVE dès que possible afin d'ajuster la prise en charge.",
+      "Transmettez-nous votre numéro de train : KDRIVE surveille son horaire et ajuste l'arrivée du chauffeur en cas de retard. Pour un train annulé ou remplacé, contactez-nous par téléphone.",
     ],
     departureArrivalTitle: "Un chauffeur pour votre départ ou votre arrivée en train",
     departure: { title: "Au départ", body: "Votre chauffeur vient vous chercher à l'adresse indiquée lors de la réservation, avec la marge nécessaire pour rejoindre la gare avant l'heure de votre train." },
-    arrival: { title: "À l'arrivée", body: "Indiquez l'heure d'arrivée prévue de votre train lors de la demande. Le point de rendez-vous précis à la gare est ensuite confirmé avec vous ; aucun suivi automatique des trains n'est en place, contactez KDRIVE en cas de changement d'horaire." },
+    arrival: { title: "À l'arrivée", body: "Indiquez le numéro et l'heure d'arrivée prévue de votre train lors de la demande. KDRIVE suit son horaire en cas de retard, et le point de rendez-vous précis à la gare est confirmé avec vous." },
     practicalInfoTitle: "Repères pour votre venue à la gare TGV",
     practicalInfoItems: [
       "La gare se trouve à Colombier-Saugnieu, au sein du complexe aéroportuaire mais dans un bâtiment distinct des terminaux, reconnaissable à son architecture (conception Santiago Calatrava).",
@@ -237,7 +237,7 @@ const localPagesBase: LocalPageContent[] = [
     pricingBody: "Le prix dépend du trajet et de la catégorie choisie. Vous le validez avant de confirmer la réservation.",
     faq: [
       { q: "Comment préciser qu'il s'agit de la gare TGV et non de l'aéroport ?", a: "La gare TGV et les terminaux aéroportuaires sont deux points distincts au sein du même complexe : indiquez précisément votre lieu de rendez-vous lors de la réservation pour éviter toute confusion." },
-      { q: "Comment signaler un changement d'horaire de mon train ?", a: "Contactez KDRIVE par téléphone dès que possible : aucun suivi automatique des horaires SNCF n'est en place, l'ajustement de la prise en charge se fait par échange direct avec l'équipe." },
+      { q: "Comment signaler un changement d'horaire de mon train ?", a: "Si votre train a du retard, KDRIVE suit son horaire grâce au numéro donné à la réservation. Si vous prenez un autre train, communiquez-nous son numéro par téléphone dès que possible." },
       { q: "Quelles informations de train transmettre lors de la réservation ?", a: "Le numéro de train n'est pas requis ; l'heure d'arrivée ou de départ prévue, le nombre de passagers et de bagages suffisent pour envoyer votre demande." },
       { q: "Comment sont pris en compte les passagers et les bagages ?", a: "Indiquez le nombre exact de passagers et de bagages dans le formulaire : KDRIVE confirme la catégorie de véhicule la plus adaptée (Essentiel, Premium ou Van)." },
       { q: "Puis-je réserver un VTC pour rejoindre un terminal depuis la gare TGV ?", a: "Les terminaux sont accessibles à pied depuis la gare TGV via la passerelle piétonne. KDRIVE n'organise pas de transfert motorisé pour ce trajet court ; pour un vol, consultez la page transfert aéroport." },

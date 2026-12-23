@@ -39,7 +39,7 @@ const services: HomeService[] = [
   { title: "Déplacements professionnels", body: "Rendez-vous, équipes en déplacement : ponctualité et discrétion à chaque étape.", image: "/images/service-affaires.jpg", href: "/chauffeur-entreprise" },
   { title: "Transferts hôtels & destinations privées", body: "Un chauffeur dédié pour vos arrivées, départs et déplacements sur mesure.", image: "/images/kd-driver-transfert-hotel-lyon.webp", href: "/mise-a-disposition", alt: "Chauffeur prenant en charge les bagages d’une voyageuse pour un transfert hôtel à Lyon" },
   { title: "Événements & sorties", body: "Soirées, événements privés ou professionnels : réservez votre trajet en ligne.", image: "/images/kd-driver-evenements-sorties-lyon.webp", href: "/reserver", alt: "Chauffeur accueillant un couple pour une sortie en soirée à Lyon" },
-  { title: "Transport de groupes", body: "Familles, groupes et bagages nombreux : la catégorie Van s’adapte à vos besoins.", image: "/images/vehicle-van.jpg", href: "/vehicules" },
+  { title: "Transport de groupes", body: "Familles, groupes et bagages nombreux : la catégorie Van s’adapte à vos besoins.", image: "/images/vehicle-van.jpg", href: "/taxi-van-lyon" },
   { title: "Course immédiate", body: "Besoin d’un chauffeur maintenant ? Appelez-nous directement.", image: "/images/site/kdrive-berline-autoroute-lyon.webp", href: "/#course-immediate" },
 ];
 
@@ -102,7 +102,13 @@ export function ServicesSection() {
         <p className="kd-body" style={{ marginTop: "var(--kd-space-4)" }}>
           Vous partez plus loin ? Découvrez nos <Link href="/longues-distances">trajets longue distance</Link> ou
           réservez un <Link href="/transfert-gare">transfert gare</Link>.
-          Pour un départ ou une arrivée à Part-Dieu, consultez notre <Link href="/blog/reservation-chauffeur-vtc-gare-lyon">guide de réservation VTC à Lyon Part-Dieu</Link>.
+          Pour un départ ou une arrivée à Part-Dieu, réservez votre <Link href="/vtc-lyon-part-dieu">VTC à Lyon Part-Dieu</Link> ou
+          consultez notre <Link href="/blog/reservation-chauffeur-vtc-gare-lyon">guide pratique de la gare</Link>.
+        </p>
+        <p className="kd-body" style={{ marginTop: "var(--kd-space-3)" }}>
+          Vous cherchez un taxi ? KDRIVE est un service de VTC sur réservation : découvrez nos alternatives
+          au <Link href="/taxi-gare-lyon">taxi à la gare de Lyon Part-Dieu</Link>, au <Link href="/taxi-aeroport-lyon">taxi pour l’aéroport de Lyon</Link> et
+          au <Link href="/taxi-van-lyon">taxi van pour les groupes</Link>.
         </p>
       </div>
     </section>
@@ -390,6 +396,9 @@ export function FooterSection() {
             <h4>Services</h4>
             <ul>
               <li><Link href="/taxi-lyon">Taxi à Lyon</Link></li>
+              <li><Link href="/taxi-aeroport-lyon">Taxi aéroport Lyon</Link></li>
+              <li><Link href="/taxi-gare-lyon">Taxi gare Lyon Part-Dieu</Link></li>
+              <li><Link href="/taxi-van-lyon">Taxi van Lyon</Link></li>
               <li><Link href="/chauffeur-entreprise">Trajets d’affaires</Link></li>
               <li><Link href="/transfert-aeroport">Transfert aéroport</Link></li>
               <li><Link href="/transfert-gare">Transfert gare</Link></li>
@@ -403,6 +412,7 @@ export function FooterSection() {
             <h4>Zones desservies</h4>
             <ul>
               <li><Link href="/zones-desservies">Toutes les zones et destinations</Link></li>
+              <li><Link href="/vtc-lyon-part-dieu">VTC Lyon Part-Dieu</Link></li>
               <li><Link href="/vtc-banlieue-nord-lyon">Banlieue nord</Link></li>
               <li><Link href="/vtc-banlieue-ouest-lyon">Banlieue ouest</Link></li>
               <li><Link href="/vtc-banlieue-est-lyon">Banlieue est</Link></li>

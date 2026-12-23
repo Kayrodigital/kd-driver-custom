@@ -25,7 +25,7 @@ export const servicePages: ServicePageContent[] = [
     ],
     usefulInfo: [
       "Aéroport Lyon-Saint Exupéry (LYS)",
-      "En cas de changement ou de retard, contactez KDRIVE dès que possible afin de confirmer ou d’ajuster l’heure de prise en charge",
+      "Avec votre numéro de vol, KDRIVE suit l’horaire et ajuste la prise en charge en cas de retard",
       "Trajet aller simple ou aller-retour",
     ],
     reassuranceTitle: "Une prise en charge préparée avec attention",

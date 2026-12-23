@@ -56,7 +56,7 @@ const faqItems = [
   },
   {
     q: "Comment signaler un changement d'horaire de train ?",
-    a: "Contactez KDRIVE dès que possible par téléphone : aucun suivi automatique des trains n'est en place, l'ajustement de la prise en charge se fait par échange direct.",
+    a: "Avec votre numéro de train, KDRIVE suit l'horaire et adapte la prise en charge en cas de retard. Si vous prenez un autre train, communiquez-nous son numéro par téléphone dès que possible.",
   },
 ];
 
@@ -170,9 +170,9 @@ export function GareHubPage({ framed = true }: { framed?: boolean } = {}) {
             <div className="kd-card kd-card--flat">
               <h3 className="kd-h4">À l&apos;arrivée</h3>
               <p className="kd-body" style={{ marginTop: 8 }}>
-                Indiquez l&apos;heure d&apos;arrivée prévue de votre train lors de la demande. Le point de rendez-vous
-                précis à la gare est ensuite confirmé avec vous ; aucun suivi automatique des trains n&apos;est en
-                place, contactez KDRIVE en cas de changement d&apos;horaire.
+                Indiquez le numéro et l&apos;heure d&apos;arrivée prévue de votre train lors de la demande. KDRIVE suit
+                son horaire et adapte la prise en charge en cas de retard. Le point de rendez-vous précis à la gare est
+                confirmé avec vous.
               </p>
             </div>
           </div>
