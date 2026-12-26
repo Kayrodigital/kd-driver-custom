@@ -38,7 +38,7 @@ export default function HomePage() {
         <div className="kd-container kd-hero-inner">
           <div className="kd-hero-copy">
             <p className="kd-eyebrow">TAXI &amp; CHAUFFEUR PRIVÉ · LYON</p>
-            <h1 className="kd-h1">Taxi ou chauffeur privé à Lyon : Réservez en 1 minute !</h1>
+            <h1 className="kd-h1">Taxi ou VTC à Lyon : Réservez en 1 minute !</h1>
             <p className="kd-lead">Tarif fixe garanti, départ immédiat, confirmation instantanée 24h/7j. Aéroport, gares, rendez-vous : réservez votre course dès maintenant ci-dessous !</p>
           </div>
           <div className="kd-hero-form-card">
