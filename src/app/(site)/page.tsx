@@ -37,9 +37,9 @@ export default function HomePage() {
         <SceneImage src="/images/site/kdrive-dirigeant-hotel-business-lyon.webp" alt="" className="kd-hero-photo" priority sizes="100vw" />
         <div className="kd-container kd-hero-inner">
           <div className="kd-hero-copy">
-            <p className="kd-eyebrow">Chauffeur privé · Lyon</p>
-            <h1 className="kd-h1">VTC à Lyon : votre chauffeur privé, sans compromis.</h1>
-            <p className="kd-lead">Aéroport, gares, rendez-vous professionnels, salons : réservez en quelques instants, KDRIVE confirme la disponibilité et le tarif.</p>
+            <p className="kd-eyebrow">TAXI &amp; CHAUFFEUR PRIVÉ · LYON</p>
+            <h1 className="kd-h1">Taxi ou chauffeur privé à Lyon : Réservez en 1 minute !</h1>
+            <p className="kd-lead">Tarif fixe garanti, départ immédiat, confirmation instantanée 24h/7j. Aéroport, gares, rendez-vous : réservez votre course dès maintenant ci-dessous !</p>
           </div>
           <div className="kd-hero-form-card">
             <HeroSearchForm tone="dark" />
